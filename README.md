@@ -13,7 +13,7 @@ Es una página estática: no necesita instalar nada.
 
 - `index.html`: la página completa (diseño, carrito, probador de grabado y taller).
 - `products.js`: la lista de productos (nombre, precio minorista, descripción, fotos y categoría).
-- `img/`: fotos de los productos, el logo y la mascota animada (`mk-anim5.webp`).
+- `img/`: fotos de los productos, el logo y la mascota animada (`mk-anim24.webp` en compu, 24 cuadros por segundo, y `mk-anim12-cel.webp` en celular, 12 cuadros por segundo).
 
 ## Cómo editar un producto
 
