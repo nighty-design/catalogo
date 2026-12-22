@@ -1,0 +1,52 @@
+// Arma una página por categoría (/box/, /termos/…) a partir de index.html y products.js.
+// Netlify lo ejecuta solo en cada publicación: no hay que editar esas carpetas a mano.
+const fs = require('fs');
+const URL_BASE = 'https://mateikogh.netlify.app/';
+const html = fs.readFileSync('index.html', 'utf8');
+const P = new Function(fs.readFileSync('products.js', 'utf8') + ';return P')().filter(p => !p.off);
+const PAGS = [
+  ['mates', 'mates', 'Mates imperiales, torpedos y camioneros', 'Mates de algarrobo, calabaza, cuero y acero. Los que quieras, con grabado láser.'],
+  ['box', 'box', 'Box de regalo con mate y bombilla', 'Caja de presentación, mate y bombilla, para regalar en cumpleaños, fiestas o a tu equipo de trabajo.'],
+  ['termos', 'ter', 'Termos con diseño y para grabar', 'Termos media manija, bala y System, lisos o con diseños de fútbol y Argentina.'],
+  ['bombillas', 'bom', 'Bombillas de acero, bronce y alpaca', 'Bombillas y bombillones de pico curvo, recto o de loro.'],
+  ['canastas', 'can', 'Canastas materas y portatermos', 'Canastas de cuero y cuerina, portamates y portatermos para llevar todo tu equipo.'],
+  ['vasos', 'vas', 'Vasos y ferneteros grabados', 'Ferneteros, vasos cerveceros y chops, lisos o con diseño.'],
+  ['yerberos', 'yer', 'Yerberos y azucareros', 'Latas, chaulatas y juegos de yerbero y azucarero.'],
+];
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const money = n => '$' + String(n).replace(/\B(?=(\d{3})+$)/g, '.');
+function cambiar(s, a, b) {
+  const n = typeof a === 'string' ? s.split(a).length - 1 : (s.match(new RegExp(a.source, 'g')) || []).length;
+  if (n !== 1) throw new Error(`Esperaba 1 vez y encontré ${n}: ${a}`);
+  return s.replace(a, () => b);
+}
+for (const [ruta, cat, h1, texto] of PAGS) {
+  const lista = P.filter(p => p.g.includes(cat));
+  if (!lista.length) throw new Error('Categoría sin productos: ' + cat);
+  const url = URL_BASE + ruta + '/', titulo = `${h1} · Mateiko`;
+  const desc = `${texto} Retiro en Villa Luro, Floresta y Ramos Mejía. Envíos a todo el país.`;
+  let s = html;
+  // El catálogo va primero y se saca la portada
+  const a = s.indexOf('<!--HERO-->'), g = s.indexOf('<!--GRABADO-->'), c = s.indexOf('<!--CATALOGO-->'), f = s.indexOf('<!--/CATALOGO-->');
+  if (!(a > 0 && g > a && c > g && f > c)) throw new Error('Faltan las marcas de sección en index.html');
+  const estilosGrabado = s.slice(s.lastIndexOf('<style>', g), g);
+  s = s.slice(0, a) + s.slice(c, f) + estilosGrabado + s.slice(g, c) + s.slice(f);
+  s = cambiar(s, '<html lang="es">', `<html lang="es" data-root="../" data-cat="${cat}">`);
+  s = cambiar(s, /<title>[^<]*<\/title>/, `<title>${esc(titulo)}</title>`);
+  s = cambiar(s, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`);
+  s = cambiar(s, /<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">`);
+  s = cambiar(s, /<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(titulo)}">`);
+  s = cambiar(s, /<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(desc)}">`);
+  s = cambiar(s, /<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`);
+  s = cambiar(s, /<h2 id="catTitle">[^<]*<\/h2>/, `<h1 id="catTitle">${esc(h1)}</h1>`);
+  s = cambiar(s, /<p class="sub" id="catSub">[^<]*<\/p>/, `<p class="sub" id="catSub">${esc(texto)}</p>`);
+  s = cambiar(s, '<div class="grid" id="grid"></div>', '<div class="grid" id="grid">' + lista.map(p => `<article class="card"><div class="ph"><img loading="lazy" src="img/${p.img.slice(4)}" alt="${esc(p.t)}"></div><div class="bd"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><span class="price">${money(p.p)}</span></div></article>`).join('') + '</div>');
+  s = s.replace(/(src|srcset|href)="(img\/|products\.js|(?:mates|box|termos|bombillas|canastas|vasos|yerberos)\/")/g, '$1="../$2');
+  s = cambiar(s, '<img src="../img/logo-chico.webp" width="39"', '<a href="../" aria-label="Ir al inicio"><img src="../img/logo-chico.webp" width="39"');
+  s = cambiar(s, 'alt="Logo Mateiko">', 'alt="Logo Mateiko"></a>');
+  fs.mkdirSync(ruta, { recursive: true });
+  fs.writeFileSync(ruta + '/index.html', s);
+  console.log(ruta, lista.length);
+}
+const hoy = new Date().toISOString().slice(0, 10);
+fs.writeFileSync('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ['', ...PAGS.map(p => p[0] + '/')].map(u => `<url><loc>${URL_BASE}${u}</loc><lastmod>${hoy}</lastmod></url>`).join('') + '</urlset>\n');

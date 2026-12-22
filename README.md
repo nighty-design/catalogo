@@ -38,3 +38,7 @@ La franja roja de arriba sale de la lista `AVISOS` en `index.html`. Cada aviso d
 ## Enlaces directos
 
 `/#box`, `/#mates`, `/#ter`, `/#bom`, `/#can`, `/#vas` y `/#yer` abren cada categoría. `/#p-imp3` lleva a un producto por su `id`.
+
+## Una página por categoría
+
+`generar.js` arma `/mates/`, `/box/`, `/termos/`, `/bombillas/`, `/canastas/`, `/vasos/` y `/yerberos/`, más el mapa del sitio. Netlify lo ejecuta solo en cada publicación. Para verlas en tu compu: `node generar.js`.

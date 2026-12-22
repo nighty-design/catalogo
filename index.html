@@ -91,7 +91,7 @@ button,a.btn{font:inherit;cursor:pointer}
 .card{scroll-margin-top:150px}
 </style>
 <p class="aviso" id="aviso" hidden style="margin:0"></p>
-<section class="hero">
+<!--HERO--><section class="hero">
 <svg class="rays" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="rays"></svg>
 <div class="wrap">
 <div>
@@ -159,7 +159,7 @@ button,a.btn{font:inherit;cursor:pointer}
 .chat2{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--wa);font-weight:800;font-size:17px;text-decoration:none;border:3px solid var(--wa);border-radius:14px;padding:10px;min-height:48px;background:#fff}
 @media(max-width:860px){.grab .wrap{grid-template-columns:1fr}}
 </style>
-<section class="grab" id="grabados"><div class="wrap">
+<!--GRABADO--><section class="grab" id="grabados"><div class="wrap">
 <div>
 <span class="kick">Nuevo · Grabado láser</span>
 <h2>Tu idea en un mate</h2>
@@ -243,11 +243,11 @@ button,a.btn{font:inherit;cursor:pointer}
 .cats .sub button{border-width:2px;font-size:15px;min-height:38px;padding:5px 14px;border-color:var(--or2);color:var(--or2)}
 .cats .sub button[aria-pressed=true]{background:var(--cream);color:var(--navy);border-color:var(--cream)}
 </style>
-<nav class="cats" aria-label="Categorías"><div class="wrap"><div class="row" id="cats"></div><div class="row sub" id="subs"></div></div></nav>
+<!--CATALOGO--><nav class="cats" aria-label="Categorías"><div class="wrap"><div class="row" id="cats"></div><div class="row sub" id="subs"></div></div></nav>
 
 <style>
 .list{padding-block:clamp(28px,4vw,56px)}
-.list h2{font-size:clamp(32px,4.5vw,48px);color:var(--red);margin-bottom:6px}
+.list h1,.list h2{font-size:clamp(32px,4.5vw,48px);color:var(--red);margin-bottom:6px}
 .list .sub{margin:0 0 20px;font-weight:500;max-width:70ch}
 .find{display:flex;gap:10px;margin:0 0 22px}
 .find select{font:inherit;font-size:15px;font-weight:700;border:3px solid var(--navy);border-radius:12px;padding:8px 10px;background:#fff;color:var(--ink);min-height:48px;cursor:pointer}
@@ -273,7 +273,30 @@ button,a.btn{font:inherit;cursor:pointer}
 .ex label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;cursor:pointer;min-height:30px}
 .ex input{width:20px;height:20px;accent-color:var(--or);flex:none}
 .ex em{font-style:normal;font-weight:800;font-size:12px;white-space:nowrap;flex:none;color:var(--red);margin-left:auto;padding-left:4px}
-.empty{text-align:center;padding:30px 10px;font-weight:500}
+.ex summary{font-size:13px;font-weight:800;color:var(--blue);cursor:pointer;min-height:32px;display:flex;align-items:center;list-style:none}
+.ex summary::-webkit-details-marker{display:none}
+.ex summary::after{content:"+";margin-left:auto;font-size:20px;line-height:1}
+.ex[open] summary::after{content:"−"}
+@media(max-width:600px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+.card{border-radius:16px;box-shadow:4px 4px 0 var(--navy)}
+.card .bd{padding:10px 10px 12px}
+.card h3{font-size:14px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.card p{display:none}
+.card .row{flex-direction:column;align-items:stretch;gap:8px}
+.card .price{font-size:21px;line-height:1.1}
+.card .add{width:100%}
+.card .qty{justify-content:space-between}
+.card .qty button{flex:0 1 44px}
+.card .qty span{min-width:20px}
+.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*max(16px,4vw));padding-right:16px}
+.chips button{flex:none}
+.card .ex{margin-top:4px;padding-top:4px}
+.card .ex label{font-size:13px;line-height:1.2;min-height:44px;flex-wrap:wrap;align-content:center;gap:2px 8px}
+.card .ex label span{flex:1}
+.card .ex em{flex-basis:100%;margin-left:28px;padding:0}
+}
+.empty{grid-column:1/-1;text-align:center;padding:30px 10px;font-weight:500}
 </style>
 <main class="list wrap" id="productos">
 <h2 id="catTitle">Todo el catálogo</h2>
@@ -281,7 +304,7 @@ button,a.btn{font:inherit;cursor:pointer}
 <div class="find"><input id="q" type="search" placeholder="Buscar: imperial, termo, Racing, box..." aria-label="Buscar productos"><select id="ord" aria-label="Ordenar productos"><option value="top">Destacados</option><option value="new">Más recientes</option><option value="old">Más antiguos</option><option value="lo">Más baratos</option><option value="hi">Más caros</option></select></div>
 <div class="chips" id="precio" role="group" aria-label="Filtrar por precio"><button data-m="0" aria-pressed="true">Todos los precios</button><button data-m="15000" aria-pressed="false">Hasta $15.000</button><button data-m="25000" aria-pressed="false">Hasta $25.000</button><button data-m="35000" aria-pressed="false">Hasta $35.000</button></div>
 <div class="grid" id="grid"></div>
-</main>
+</main><!--/CATALOGO-->
 
 <style>
 .info{background:var(--or);color:var(--navy)}
@@ -327,7 +350,7 @@ footer .disp{font-size:28px;color:var(--or2);display:block;margin-bottom:6px}
 .send[aria-disabled=true]{opacity:.5;pointer-events:none}
 .note{font-size:13px;margin:0;text-align:center}
 </style>
-<footer><span class="disp">mateiko.gh</span>Todos los precios en pesos argentinos. Trabajamos por pedido: te confirmamos disponibilidad y fecha por WhatsApp. <a href="#taller" style="color:inherit;opacity:.45;font-size:12px">Taller</a></footer>
+<footer><span class="disp">mateiko.gh</span><nav aria-label="Páginas por categoría" style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:0 auto 12px;font-weight:700"><a href="mates/" style="color:inherit;padding:8px 0">Mates</a><a href="box/" style="color:inherit;padding:8px 0">Box de regalo</a><a href="termos/" style="color:inherit;padding:8px 0">Termos</a><a href="bombillas/" style="color:inherit;padding:8px 0">Bombillas</a><a href="canastas/" style="color:inherit;padding:8px 0">Canastas</a><a href="vasos/" style="color:inherit;padding:8px 0">Vasos y ferneteros</a><a href="yerberos/" style="color:inherit;padding:8px 0">Yerberos</a></nav>Todos los precios en pesos argentinos. Trabajamos por pedido: te confirmamos disponibilidad y fecha por WhatsApp. <a href="#taller" style="color:inherit;opacity:.45;font-size:12px">Taller</a></footer>
 <button class="fab" id="fab">Ver pedido · <span id="fabTotal">$0</span></button>
 <div class="ov" id="ov"></div>
 <aside class="sheet" id="sheet" aria-label="Mi pedido">
@@ -342,17 +365,11 @@ footer .disp{font-size:28px;color:var(--or2);display:block;margin-bottom:6px}
 <option>Retiro en Floresta (CABA)</option>
 <option>Retiro en Ramos Mejía</option>
 </select></label>
-<label>¿Cómo preferís pagar?<select id="pago">
-<option value="">Lo coordinamos por WhatsApp</option>
-<option>Efectivo al retirar</option>
-<option>Transferencia</option>
-<option value="Tarjeta o cuotas (consultar)">Tarjeta o cuotas (a consultar)</option>
-</select></label>
 <label>Comentario (grabado, color, etc.)<textarea id="coment" rows="2" placeholder="Ej: color negro, grabar el nombre Juan"></textarea></label>
 <div class="falta" id="gfalta" hidden></div>
 <p id="gnote" hidden style="background:#fff3d6;border:2px dashed #ff8a1f;border-radius:12px;padding:10px;font-weight:700;font-size:14px;margin:0 0 10px"></p>
 <a class="send" id="send" href="https://wa.me/5491151125106" aria-disabled="true">Enviar pedido por WhatsApp</a>
-<p class="note">Se abre WhatsApp con tu pedido listo para enviar al 11 5112-5106.</p>
+<p class="note">Se abre WhatsApp con tu pedido listo para enviar al 11 5112-5106. El pago lo arreglamos por ahí.</p>
 </div>
 </aside>
 
@@ -361,29 +378,30 @@ footer .disp{font-size:28px;color:var(--or2);display:block;margin-bottom:6px}
 {
 const WA='5491151125106',GPRICE=7000;
 for(let i=P.length;i--;)if(P[i].off)P.splice(i,1); // productos ocultos: "off":1 en products.js
+const ROOT=document.documentElement.dataset.root||'';P.forEach(p=>{p.img=ROOT+p.img;p.imgs=(p.imgs||[]).map(x=>ROOT+x)});
 const TOP=['box5','box9','cam2','ter29','tor12','imp3','box1','tmc15','ter33','imp1','box4','ter14','tor11','ran2','box24','imp12','yer3','box19','bom13','can15','vas19','ter38'];
 const topOf=id=>{const i=TOP.indexOf(id);return i<0?999:i};
 /* Avisos por fecha (hora argentina). Cada uno se muestra hasta su vencimiento. */
 const AVISOS=[['2026-12-24T00:00:00-03:00','<b>¿Es para Navidad?</b> Pedilo hasta el miércoles 23. Con grabado personalizado llega para Reyes.'],['2026-12-29T00:00:00-03:00','<b>Grabados para Reyes:</b> pedilos hasta el lunes 28.'],['2027-01-05T00:00:00-03:00','<b>¿Es para Reyes?</b> Escribinos y coordinamos el retiro hasta el martes 5.']];
 const FIESTAS='2027-01-07T00:00:00-03:00';
-const EX=[['chata','Bombilla chata',3300],['loro','Bombilla pico de loro acero',6000],['chau','Chaulata yerbero + azucarero',7990]];
+const EX=[['chata','Bombilla chata',2990],['loro','Bombilla pico de loro acero',6000],['chau','Chaulata yerbero + azucarero',7990]];
 const CATS=[['all','Todo'],['mates','Mates'],['box','Box'],['ter','Termos'],['bom','Bombillas'],['can','Canastas'],['vas','Vasos'],['yer','Yerberos y azucareros']];
 const SUBC=[['mates','Todos los mates'],['imp','Imperiales'],['tor','Torpedos'],['cam','Camioneros'],['cri','Criollo'],['tmc','Térmicos'],['ran','Rancheros']];
 const SUBS={all:'Elegí, sumale bombilla o chaulata si querés, y enviá el pedido por WhatsApp.',mates:'Todos nuestros mates. Filtrá por tipo.',imp:'Virola ancha de metal: el clásico argentino.',tor:'Forma redondeada y compacta, gran capacidad.',cam:'Boca ancha y base firme, para cebar cómodo.',cri:'Calabaza natural, bien tradicional.',tmc:'Acero inoxidable: prácticos y fáciles de limpiar.',ran:'Pintados a mano, estilo campo.',box:'Mate, caja de presentación y bombilla, listos para regalar.',ter:'Para que el agua siempre esté a punto.',bom:'De acero, bronce y alpaca.',can:'Canastas materas para llevar todo tu equipo.',vas:'Vasos y ferneteros para cada juntada.',yer:'Latas y juegos de yerbero y azucarero.'};
 const $=id=>document.getElementById(id);
 const money=n=>'$'+n.toLocaleString('es-AR');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let cart={},gx={},sel={},cat='all',sub='mates',q='',ord='top',maxP=0;
+let cart={},gx={},sel={},cat=document.documentElement.dataset.cat||'all',sub='mates',q='',ord='top',maxP=0;
 try{const s=JSON.parse(localStorage.getItem('mk_cart3')||'{}');cart=s.cart||{};gx=s.gx||{}}catch(e){}
 const h=window.claude&&window.claude.hot;
 if(h&&h.data&&h.data.cart){cart=h.data.cart;gx=h.data.gx||{};sel=h.data.sel||{}}
-{const a=AVISOS.find(x=>Date.now()<new Date(x[0]));if(a){$('aviso').innerHTML=a[1];$('aviso').hidden=false}if(Date.now()>=new Date(FIESTAS))$('h1').textContent='Mates con tu sello'}
+{const a=AVISOS.find(x=>Date.now()<new Date(x[0]));if(a){$('aviso').innerHTML=a[1];$('aviso').hidden=false}if(Date.now()>=new Date(FIESTAS))$('h1')&&($('h1').textContent='Mates con tu sello')}
 const save=()=>{try{localStorage.setItem('mk_cart3',JSON.stringify({cart,gx}))}catch(e){}};
 if(h&&h.snapshot)h.snapshot(()=>({cart,gx,sel}));
 const keyOf=id=>id+'|'+(sel[id]||[]).slice().sort().join(',');
 const unit=k=>{if(k.startsWith('G:'))return GPRICE;const [id,e]=k.split('|');const p=P.find(x=>x.id===id);return p?p.p+(e?e.split(','):[]).reduce((s,x)=>s+(EX.find(z=>z[0]===x)||[0,0,0])[2],0):0};
 
-{const rays=$('rays');let r='';for(let i=0;i<24;i++){const a=i*15*Math.PI/180,b=(i*15+7.5)*Math.PI/180;r+=`<polygon points="70,50 ${70+120*Math.cos(a)},${50+120*Math.sin(a)} ${70+120*Math.cos(b)},${50+120*Math.sin(b)}" fill="#ffa24a"/>`}rays.innerHTML=r;}
+{const rays=$('rays');let r='';for(let i=0;i<24;i++){const a=i*15*Math.PI/180,b=(i*15+7.5)*Math.PI/180;r+=`<polygon points="70,50 ${70+120*Math.cos(a)},${50+120*Math.sin(a)} ${70+120*Math.cos(b)},${50+120*Math.sin(b)}" fill="#ffa24a"/>`}if(rays)rays.innerHTML=r;}
 
 /* ---------- Probador de grabado ---------- */
 const FL=[['playfair','Playfair Display',"700 FS 'Playfair Display',serif"],['dancing','Dancing Script',"700 FS 'Dancing Script',cursive"],['rye','Rye',"400 FS Rye,serif"],['montserrat','Montserrat',"800 FS Montserrat,sans-serif"],['pacifico','Pacifico',"400 FS Pacifico,cursive"],['lobster','Lobster',"400 FS Lobster,cursive"],['greatvibes','Great Vibes',"400 FS 'Great Vibes',cursive"],['bebas','Bebas Neue',"400 FS 'Bebas Neue',sans-serif"],['abril','Abril Fatface',"400 FS 'Abril Fatface',serif"],['marker','Permanent Marker',"400 FS 'Permanent Marker',cursive"],['amatic','Amatic SC',"700 FS 'Amatic SC',cursive"],['alfa','Alfa Slab One',"400 FS 'Alfa Slab One',serif"],['satisfy','Satisfy',"400 FS Satisfy,cursive"],['righteous','Righteous',"400 FS Righteous,sans-serif"],['oswald','Oswald',"600 FS Oswald,sans-serif"],['caveat','Caveat',"700 FS Caveat,cursive"]];
@@ -554,6 +572,7 @@ addEventListener('hashchange',route);route();
 /* ---------- Catálogo ---------- */
 $('cats').innerHTML=CATS.map(([k,l])=>`<button data-c="${k}" aria-pressed="${k===cat}">${l}</button>`).join('');
 $('subs').innerHTML=SUBC.map(([k,l])=>`<button data-s="${k}" aria-pressed="${k===sub}">${l}</button>`).join('');
+$('subs').classList.toggle('on',cat==='mates');
 function setCat(c,scroll){cat=c;sub='mates';document.querySelectorAll('#cats button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===c));document.querySelectorAll('#subs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s==='mates'));$('subs').classList.toggle('on',c==='mates');$('catTitle').textContent=c==='all'?'Todo el catálogo':CATS.find(x=>x[0]===c)[1];$('catSub').textContent=SUBS[c];draw();if(scroll)$('productos').scrollIntoView({behavior:'smooth'})}
 $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCat(b.dataset.c,true)});
 $('subs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sub=b.dataset.s;document.querySelectorAll('#subs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('catTitle').textContent=b.dataset.s==='mates'?'Mates':b.textContent;$('catSub').textContent=SUBS[sub];draw()});
@@ -564,7 +583,7 @@ P.forEach((p,i)=>p._i=i);$('ord').addEventListener('change',e=>{ord=e.target.val
 
 function ctrl(id){const k=keyOf(id),n=cart[k]||0;return n?`<div class="qty"><button data-a="-" data-k="${k}" aria-label="Quitar uno">−</button><span>${n}</span><button data-a="+" data-k="${k}" aria-label="Agregar uno">+</button></div>`:`<button class="add" data-a="+" data-k="${k}">Agregar</button>`}
 const exFor=p=>p.g.includes('mates')?EX.filter(x=>x[0]==='chau'||!/bombilla/i.test(p.t)):p.g[0]==='ter'?EX.filter(x=>!/bombilla/i.test(p.t)||x[0]==='chau'):['box','bom'].includes(p.g[0])?EX.filter(x=>x[0]==='chau'):[];
-function extras(p){const s=sel[p.id]||[],X=exFor(p);return !X.length?'': `<div class="ex"><b>Sumale:</b>${X.map(([k,l,v])=>`<label><input type="checkbox" data-id="${p.id}" data-x="${k}" ${s.includes(k)?'checked':''}>${l}<em>+${money(v)}</em></label>`).join('')}</div>`}
+function extras(p){const s=sel[p.id]||[],X=exFor(p);return !X.length?'': `<details class="ex"${s.length||matchMedia('(min-width:601px)').matches?' open':''}><summary>Sumale</summary>${X.map(([k,l,v])=>`<label><input type="checkbox" data-id="${p.id}" data-x="${k}" ${s.includes(k)?'checked':''}><span>${l}</span><em>+${money(v)}</em></label>`).join('')}</details>`}
 const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function draw(){
  const nq=norm(q);
@@ -583,7 +602,7 @@ function drawCart(){
  $('count').textContent=n;$('total').textContent=money(t);$('fabTotal').textContent=money(t)+' ('+n+')';
  $('fab').classList.toggle('on',n>0&&!$('sheet').classList.contains('on'));
  const nom=$('nombre').value.trim(),com=$('coment').value.trim();
- const msg=`¡Hola Mateiko! Quiero hacer este pedido:\n${lines.join('\n')}\n\nTotal: ${money(t)}\nEntrega: ${$('entrega').value}`+($('pago').value?`\nPago: ${$('pago').value}`:'')+(gimgN?`\n(Ahora les mando ${gimgN} imagen${gimgN>1?'es':''} para el grabado)`:'')+(nom?`\nNombre: ${nom}`:'')+(com?`\nComentario: ${com}`:'');
+ const msg=`¡Hola Mateiko! Quiero hacer este pedido:\n${lines.join('\n')}\n\nTotal: ${money(t)}\nEntrega: ${$('entrega').value}`+(gimgN?`\n(Ahora les mando ${gimgN} imagen${gimgN>1?'es':''} para el grabado)`:'')+(nom?`\nNombre: ${nom}`:'')+(com?`\nComentario: ${com}`:'');
  $('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
  $('send').setAttribute('aria-disabled',n?'false':'true');
  {const has=g=>ks.some(k=>{if(k.startsWith('G:'))return false;const p=P.find(x=>x.id===k.split('|')[0]);return p&&g.some(x=>p.g.includes(x))});const need={mate:['mates','box'],termo:['ter'],vaso:['vas','tmc']},go={mate:'mates',termo:'ter',vaso:'vas'};const m=[...new Set(ks.filter(k=>k.startsWith('G:')&&gx[k]).map(k=>gx[k].prod))].find(x=>!has(need[x]));$('gfalta').hidden=!m;if(m)$('gfalta').innerHTML=`Los $7.000 son por el grabado. ¿Ya elegiste el ${GN[m]}?<button type="button" data-falta="${go[m]}">Elegir ${GN[m]}</button>`}
@@ -596,7 +615,7 @@ function open(v){$('sheet').classList.toggle('on',v);$('ov').classList.toggle('o
 $('gfalta').addEventListener('click',e=>{const b=e.target.closest('[data-falta]');if(b){open(false);setCat(b.dataset.falta,true)}});
 $('openCart').onclick=()=>open(true);$('fab').onclick=()=>open(true);$('close').onclick=()=>open(false);$('ov').onclick=()=>open(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
-['nombre','entrega','pago','coment'].forEach(i=>$(i).addEventListener('input',drawCart));
+['nombre','entrega','coment'].forEach(i=>$(i).addEventListener('input',drawCart));
 $('grid').addEventListener('click',e=>{const b=e.target.closest('[data-gal]');if(!b)return;const p=P.find(x=>x.id===b.dataset.gal);if(!p)return;const i=((+b.dataset.i||0)+1)%p.imgs.length;b.dataset.i=i;b.closest('.ph').querySelector('img').src=p.imgs[i];b.textContent=`${i+1}/${p.imgs.length} ›`});
 addEventListener('claude:export',e=>e.detail.setRows('#grid',P.map(p=>({Producto:p.t,Precio:money(p.p),Descripción:p.d}))));
 draw();
