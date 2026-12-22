@@ -26,11 +26,11 @@ for (const [ruta, cat, h1, texto] of PAGS) {
   const url = URL_BASE + ruta + '/', titulo = `${h1} · Mateiko`;
   const desc = `${texto} Retiro en Villa Luro, Floresta y Ramos Mejía. Envíos a todo el país.`;
   let s = html;
-  // El catálogo va primero y se saca la portada
+  // Se saca la portada: arriba va el grabado y debajo el catálogo
   const a = s.indexOf('<!--HERO-->'), g = s.indexOf('<!--GRABADO-->'), c = s.indexOf('<!--CATALOGO-->'), f = s.indexOf('<!--/CATALOGO-->');
   if (!(a > 0 && g > a && c > g && f > c)) throw new Error('Faltan las marcas de sección en index.html');
   const estilosGrabado = s.slice(s.lastIndexOf('<style>', g), g);
-  s = s.slice(0, a) + s.slice(c, f) + estilosGrabado + s.slice(g, c) + s.slice(f);
+  s = s.slice(0, a) + estilosGrabado + s.slice(g, c) + s.slice(c, f) + s.slice(f);
   s = cambiar(s, '<html lang="es">', `<html lang="es" data-root="../" data-cat="${cat}">`);
   s = cambiar(s, /<title>[^<]*<\/title>/, `<title>${esc(titulo)}</title>`);
   s = cambiar(s, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`);
