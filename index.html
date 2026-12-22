@@ -1,13 +1,29 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Catálogo Mateiko</title>
-<meta name="claude:search" content="Catálogo online de una tienda de mates con estética retro: mates imperiales, torpedos, camioneros, bombillas, termos, box de regalo grabados, productos de fútbol, verano y asado. Incluye un probador de grabado láser interactivo donde se escribe una frase con 16 tipografías, se suben hasta 5 imágenes propias y se acomodan arrastrándolas sobre un mate, termo o vaso térmico (texto vertical u horizontal), y el diseño viaja como código por WhatsApp; una vista interna de taller lo convierte en PDF lineal, PNG o SVG. La persona arma un carrito, suma bombilla o chaulata y envía el pedido por WhatsApp.">
+<title>Mates personalizados con grabado láser · Mateiko</title>
+<meta name="description" content="Mates, termos y box de regalo con grabado láser. Probá tu diseño online, pedí por WhatsApp y retirá en Villa Luro, Floresta o Ramos Mejía. Envíos a todo el país.">
+<link rel="canonical" href="https://mateikogh.netlify.app/">
+<link rel="icon" type="image/png" href="img/icono.png">
+<link rel="apple-touch-icon" href="img/icono.png">
+<meta name="theme-color" content="#14275c">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Mateiko">
+<meta property="og:title" content="Mateiko · Mates, termos y box con grabado láser">
+<meta property="og:description" content="Armá tu pedido y mandalo por WhatsApp. Retiro en Villa Luro, Floresta y Ramos Mejía, y envíos a todo el país.">
+<meta property="og:url" content="https://mateikogh.netlify.app/">
+<meta property="og:image" content="https://mateikogh.netlify.app/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Mateiko","description":"Mates, termos y box de regalo con grabado láser. Probá tu diseño online, pedí por WhatsApp y retirá en Villa Luro, Floresta o Ramos Mejía. Envíos a todo el país.","url":"https://mateikogh.netlify.app/","image":"https://mateikogh.netlify.app/img/compartir.jpg","logo":"https://mateikogh.netlify.app/img/logo.png","telephone":"+54 9 11 5112-5106","currenciesAccepted":"ARS","areaServed":"AR","sameAs":["https://www.instagram.com/mateiko.gh/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Rubik:wght@400;500;700;800&family=Playfair+Display:wght@700&family=Dancing+Script:wght@700&family=Rye&family=Montserrat:wght@800&family=Pacifico&family=Lobster&family=Great+Vibes&family=Bebas+Neue&family=Abril+Fatface&family=Permanent+Marker&family=Amatic+SC:wght@700&family=Alfa+Slab+One&family=Satisfy&family=Righteous&family=Oswald:wght@600&family=Caveat:wght@700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Rubik:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Dancing+Script:wght@700&family=Rye&family=Montserrat:wght@800&family=Pacifico&family=Lobster&family=Great+Vibes&family=Bebas+Neue&family=Abril+Fatface&family=Permanent+Marker&family=Amatic+SC:wght@700&family=Alfa+Slab+One&family=Satisfy&family=Righteous&family=Oswald:wght@600&family=Caveat:wght@700&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light;--or:#f2761d;--or2:#ffa24a;--navy:#14275c;--blue:#1f5fbf;--cream:#fff3dc;--red:#e5412b;--ink:#14275c;--card:#fffaf0;--wa:#1faa53}
 *{box-sizing:border-box;min-width:0}
@@ -35,9 +51,9 @@ button,a.btn{font:inherit;cursor:pointer}
 .cartbtn b{background:var(--navy);color:var(--cream);border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:14px;padding-inline:6px}
 </style>
 <header class="top"><div class="wrap">
-<img src="img/logo.png" alt="Logo Mateiko">
+<img src="img/logo-chico.webp" width="39" height="50" alt="Logo Mateiko">
 <span class="name">mateiko.gh</span>
-<nav><a href="#grabados">Grabados</a><a href="#productos">Productos</a><a href="#info">Envíos</a></nav>
+<nav><a href="#grabados">Grabados</a><a href="#productos">Productos</a><a href="#info">Cómo comprar</a></nav>
 <button class="cartbtn" id="openCart" aria-label="Ver mi pedido">Mi pedido <b id="count">0</b></button>
 </div></header>
 
@@ -62,15 +78,28 @@ button,a.btn{font:inherit;cursor:pointer}
 @keyframes mkSign{0%,100%{transform:rotate(-7deg)}15%{transform:rotate(5deg) translateY(-8px) scale(1.05)}30%{transform:rotate(-3deg)}50%{transform:rotate(8deg) translateY(-10px) scale(1.07)}70%{transform:rotate(-6deg) translateY(-3px)}85%{transform:rotate(4deg) translateY(-8px) scale(1.04)}}
 @media(max-width:700px){.hero .wrap{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.hero .cta{justify-content:center}.hero .logo{width:min(88%,360px);grid-row:1}}
 </style>
+<style>
+.aviso{background:var(--red);color:#fff;font-weight:700;text-align:center;padding:10px 16px;line-height:1.35}
+.aviso b{font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 22px}
+.chips button{border:3px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:6px 14px;font-weight:700;min-height:44px}
+.chips button[aria-pressed=true]{background:var(--navy);color:var(--cream)}
+.falta{background:#fff3d6;border:2px dashed var(--red);border-radius:12px;padding:10px;font-weight:700;font-size:14px;margin:0}
+.falta button{border:0;background:none;color:var(--red);font-weight:800;text-decoration:underline;padding:4px 0;min-height:32px;display:block}
+.info ol{margin:0;padding-left:20px;display:grid;gap:6px}
+.card:target{outline:5px solid var(--or)}
+.card{scroll-margin-top:150px}
+</style>
+<p class="aviso" id="aviso" hidden style="margin:0"></p>
 <section class="hero">
 <svg class="rays" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="rays"></svg>
 <div class="wrap">
 <div>
-<h1>Regalos para las Fiestas</h1>
+<h1 id="h1">Regalos para las Fiestas</h1>
 <p>Mates, box grabados, termos y todo para el verano. Elegí, armá tu pedido y mandalo directo a nuestro WhatsApp.</p>
 <div class="cta"><a class="stamp" href="#grabados">Grabalo con tu nombre</a><a class="stamp alt" href="#productos" data-go="all">Ver catálogo</a></div>
 </div>
-<div class="logo" role="img" aria-label="Mascota de Mateiko: un mate con gorra que sostiene el cartel de Mateiko"><img src="img/mk-anim4.webp" alt=""></div>
+<div class="logo" role="img" aria-label="Mascota de Mateiko: un mate con gorra que sostiene el cartel de Mateiko"><picture><source srcset="img/mk-quieto.webp" media="(prefers-reduced-motion:reduce)"><img src="img/mk-anim5.webp" width="480" height="518" fetchpriority="high" alt=""></picture></div>
 </div>
 </section>
 
@@ -147,7 +176,7 @@ button,a.btn{font:inherit;cursor:pointer}
 <div class="stage">
 <svg id="eng" viewBox="0 0 400 400" role="img" aria-label="Vista previa del grabado"></svg>
 <div class="bubble" id="bubble">¡Nombres!</div>
-<img class="mascot" src="img/logo.png" alt="">
+<img class="mascot" src="img/logo-chico.webp" alt="" loading="lazy">
 </div>
 <p class="hint" id="ghint">Arrastrá el texto, el detalle y tus imágenes para ubicarlos donde quieras.</p>
 <div class="ctrls">
@@ -158,7 +187,7 @@ button,a.btn{font:inherit;cursor:pointer}
 <label id="gt2w" hidden><small>Texto de abajo</small><input type="text" id="gtxt2" maxlength="40" value="Feliz cumple"></label>
 <div class="rng"><span>Tamaño de letra</span><input type="range" id="gts" min="50" max="200" value="100" aria-label="Tamaño de letra"><b id="gtsv" style="min-width:44px">100%</b></div>
 <p class="hint" style="margin:0;text-align:left">Tocá y arrastrá el texto, el detalle o tus imágenes para moverlos donde quieras. <button type="button" id="gcenter" style="border:0;background:none;color:var(--red);font-weight:800;text-decoration:underline;padding:0;min-height:0;font-size:13px">Volver al centro</button></p>
-<div><small>Tipografía (todas están en Canva)</small><div class="fonts" id="gfont"></div></div>
+<div><small>Tipografía</small><div class="fonts" id="gfont"></div></div>
 <div class="seg" id="gicon"><small>Detalle</small><button data-v="corazon" aria-pressed="true">Corazón</button><button data-v="estrella" aria-pressed="false">Estrella</button><button data-v="pelota" aria-pressed="false">Pelota</button><button data-v="sol" aria-pressed="false">Sol</button><button data-v="" aria-pressed="false">Ninguno</button></div>
 <div class="ideas">
 <h3>Agregá tus ideas</h3>
@@ -249,7 +278,8 @@ button,a.btn{font:inherit;cursor:pointer}
 <main class="list wrap" id="productos">
 <h2 id="catTitle">Todo el catálogo</h2>
 <p class="sub" id="catSub">Elegí, sumale bombilla o chaulata si querés, y enviá el pedido por WhatsApp.</p>
-<div class="find"><input id="q" type="search" placeholder="Buscar: imperial, termo, Racing, box..." aria-label="Buscar productos"><select id="ord" aria-label="Ordenar productos"><option value="new">Más recientes</option><option value="old">Más antiguos</option><option value="lo">Más baratos</option><option value="hi">Más caros</option></select></div>
+<div class="find"><input id="q" type="search" placeholder="Buscar: imperial, termo, Racing, box..." aria-label="Buscar productos"><select id="ord" aria-label="Ordenar productos"><option value="top">Destacados</option><option value="new">Más recientes</option><option value="old">Más antiguos</option><option value="lo">Más baratos</option><option value="hi">Más caros</option></select></div>
+<div class="chips" id="precio" role="group" aria-label="Filtrar por precio"><button data-m="0" aria-pressed="true">Todos los precios</button><button data-m="15000" aria-pressed="false">Hasta $15.000</button><button data-m="25000" aria-pressed="false">Hasta $25.000</button><button data-m="35000" aria-pressed="false">Hasta $35.000</button></div>
 <div class="grid" id="grid"></div>
 </main>
 
@@ -262,7 +292,8 @@ button,a.btn{font:inherit;cursor:pointer}
 .info a{color:var(--blue);font-weight:800}
 </style>
 <section class="info" id="info"><div class="wrap">
-<div class="box"><h3>Envíos</h3><p>Hacemos envíos a todo el país por Correo Argentino o Andreani.</p></div>
+<div class="box"><h3>Cómo comprar</h3><ol><li>Armás tu pedido acá y lo mandás por WhatsApp.</li><li>Te confirmamos disponibilidad, fecha y forma de pago.</li><li>Lo retirás o te lo enviamos.</li></ol></div>
+<div class="box"><h3>Envíos</h3><p>Hacemos envíos a todo el país por Correo Argentino o Andreani. Si lo necesitás para una fecha justa, te conviene retirarlo.</p></div>
 <div class="box"><h3>Puntos de retiro</h3><p>Villa Luro (CABA), Floresta (CABA) y Ramos Mejía (Prov. de Buenos Aires).</p></div>
 <div class="box"><h3>Seguinos</h3><p>Instagram: <a href="https://www.instagram.com/mateiko.gh/">@mateiko.gh</a><br>WhatsApp: <a href="https://wa.me/5491151125106">11 5112-5106</a></p></div>
 </div></section>
@@ -274,12 +305,13 @@ footer .disp{font-size:28px;color:var(--or2);display:block;margin-bottom:6px}
 .fab.on{display:flex}
 .ov{position:fixed;inset:0;background:rgba(20,39,92,.55);z-index:40;display:none}
 .ov.on{display:block}
-.sheet{position:fixed;right:0;top:0;bottom:0;width:min(100%,440px);background:var(--cream);z-index:50;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;border-left:4px solid var(--navy)}
+.sheet{position:fixed;right:0;top:0;bottom:0;width:min(100%,440px);background:var(--cream);z-index:50;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;border-left:4px solid var(--navy);overflow:auto;overscroll-behavior:contain}
+.sheet header{position:sticky;top:0;z-index:2}
 .sheet.on{transform:none}
 .sheet header{background:var(--navy);color:var(--cream);display:flex;align-items:center;justify-content:space-between;padding:14px 18px}
 .sheet header h2{font-size:28px;color:var(--or2)}
 .x{background:transparent;border:2px solid var(--cream);color:var(--cream);border-radius:10px;width:44px;height:44px;font-size:22px}
-.items{flex:1;overflow:auto;padding:14px 18px;display:grid;gap:12px;align-content:start}
+.items{flex:1 0 auto;padding:14px 18px;display:grid;gap:12px;align-content:start}
 .it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:2px solid var(--navy);border-radius:14px;padding:8px}
 .it img,.it .gi{width:64px;height:64px;object-fit:cover;border-radius:10px}
 .it .gi{background:var(--navy);color:var(--or2);display:grid;place-items:center;font-family:Shrikhand,serif;font-size:13px;text-align:center;line-height:1.1}
@@ -295,7 +327,7 @@ footer .disp{font-size:28px;color:var(--or2);display:block;margin-bottom:6px}
 .send[aria-disabled=true]{opacity:.5;pointer-events:none}
 .note{font-size:13px;margin:0;text-align:center}
 </style>
-<footer><span class="disp">mateiko.gh</span>Todos los precios en pesos argentinos. Stock sujeto a disponibilidad. <a href="#taller" style="color:inherit;opacity:.45;font-size:12px">Taller</a></footer>
+<footer><span class="disp">mateiko.gh</span>Todos los precios en pesos argentinos. Trabajamos por pedido: te confirmamos disponibilidad y fecha por WhatsApp. <a href="#taller" style="color:inherit;opacity:.45;font-size:12px">Taller</a></footer>
 <button class="fab" id="fab">Ver pedido · <span id="fabTotal">$0</span></button>
 <div class="ov" id="ov"></div>
 <aside class="sheet" id="sheet" aria-label="Mi pedido">
@@ -310,7 +342,14 @@ footer .disp{font-size:28px;color:var(--or2);display:block;margin-bottom:6px}
 <option>Retiro en Floresta (CABA)</option>
 <option>Retiro en Ramos Mejía</option>
 </select></label>
+<label>¿Cómo preferís pagar?<select id="pago">
+<option value="">Lo coordinamos por WhatsApp</option>
+<option>Efectivo al retirar</option>
+<option>Transferencia</option>
+<option value="Tarjeta o cuotas (consultar)">Tarjeta o cuotas (a consultar)</option>
+</select></label>
 <label>Comentario (grabado, color, etc.)<textarea id="coment" rows="2" placeholder="Ej: color negro, grabar el nombre Juan"></textarea></label>
+<div class="falta" id="gfalta" hidden></div>
 <p id="gnote" hidden style="background:#fff3d6;border:2px dashed #ff8a1f;border-radius:12px;padding:10px;font-weight:700;font-size:14px;margin:0 0 10px"></p>
 <a class="send" id="send" href="https://wa.me/5491151125106" aria-disabled="true">Enviar pedido por WhatsApp</a>
 <p class="note">Se abre WhatsApp con tu pedido listo para enviar al 11 5112-5106.</p>
@@ -321,6 +360,12 @@ footer .disp{font-size:28px;color:var(--or2);display:block;margin-bottom:6px}
 <script>
 {
 const WA='5491151125106',GPRICE=7000;
+for(let i=P.length;i--;)if(P[i].off)P.splice(i,1); // productos ocultos: "off":1 en products.js
+const TOP=['box5','box9','cam2','ter29','tor12','imp3','box1','tmc15','ter33','imp1','box4','ter14','tor11','ran2','box24','imp12','yer3','box19','bom13','can15','vas19','ter38'];
+const topOf=id=>{const i=TOP.indexOf(id);return i<0?999:i};
+/* Avisos por fecha (hora argentina). Cada uno se muestra hasta su vencimiento. */
+const AVISOS=[['2026-12-24T00:00:00-03:00','<b>¿Es para Navidad?</b> Pedilo hasta el miércoles 23. Con grabado personalizado llega para Reyes.'],['2026-12-29T00:00:00-03:00','<b>Grabados para Reyes:</b> pedilos hasta el lunes 28.'],['2027-01-05T00:00:00-03:00','<b>¿Es para Reyes?</b> Escribinos y coordinamos el retiro hasta el martes 5.']];
+const FIESTAS='2027-01-07T00:00:00-03:00';
 const EX=[['chata','Bombilla chata',3300],['loro','Bombilla pico de loro acero',6000],['chau','Chaulata yerbero + azucarero',7990]];
 const CATS=[['all','Todo'],['mates','Mates'],['box','Box'],['ter','Termos'],['bom','Bombillas'],['can','Canastas'],['vas','Vasos'],['yer','Yerberos y azucareros']];
 const SUBC=[['mates','Todos los mates'],['imp','Imperiales'],['tor','Torpedos'],['cam','Camioneros'],['cri','Criollo'],['tmc','Térmicos'],['ran','Rancheros']];
@@ -328,10 +373,11 @@ const SUBS={all:'Elegí, sumale bombilla o chaulata si querés, y enviá el pedi
 const $=id=>document.getElementById(id);
 const money=n=>'$'+n.toLocaleString('es-AR');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let cart={},gx={},sel={},cat='all',sub='mates',q='',ord='new';
+let cart={},gx={},sel={},cat='all',sub='mates',q='',ord='top',maxP=0;
 try{const s=JSON.parse(localStorage.getItem('mk_cart3')||'{}');cart=s.cart||{};gx=s.gx||{}}catch(e){}
 const h=window.claude&&window.claude.hot;
 if(h&&h.data&&h.data.cart){cart=h.data.cart;gx=h.data.gx||{};sel=h.data.sel||{}}
+{const a=AVISOS.find(x=>Date.now()<new Date(x[0]));if(a){$('aviso').innerHTML=a[1];$('aviso').hidden=false}if(Date.now()>=new Date(FIESTAS))$('h1').textContent='Mates con tu sello'}
 const save=()=>{try{localStorage.setItem('mk_cart3',JSON.stringify({cart,gx}))}catch(e){}};
 if(h&&h.snapshot)h.snapshot(()=>({cart,gx,sel}));
 const keyOf=id=>id+'|'+(sel[id]||[]).slice().sort().join(',');
@@ -513,16 +559,18 @@ $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b)s
 $('subs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sub=b.dataset.s;document.querySelectorAll('#subs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('catTitle').textContent=b.dataset.s==='mates'?'Mates':b.textContent;$('catSub').textContent=SUBS[sub];draw()});
 document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>setCat(a.dataset.go,false)));
 $('q').addEventListener('input',e=>{q=e.target.value.trim();draw()});
+$('precio').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;maxP=+b.dataset.m;$('precio').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
 P.forEach((p,i)=>p._i=i);$('ord').addEventListener('change',e=>{ord=e.target.value;draw()});
 
 function ctrl(id){const k=keyOf(id),n=cart[k]||0;return n?`<div class="qty"><button data-a="-" data-k="${k}" aria-label="Quitar uno">−</button><span>${n}</span><button data-a="+" data-k="${k}" aria-label="Agregar uno">+</button></div>`:`<button class="add" data-a="+" data-k="${k}">Agregar</button>`}
-function extras(p){const s=sel[p.id]||[];return `<div class="ex"><b>Sumale:</b>${EX.map(([k,l,v])=>`<label><input type="checkbox" data-id="${p.id}" data-x="${k}" ${s.includes(k)?'checked':''}>${l}<em>+${money(v)}</em></label>`).join('')}</div>`}
+const exFor=p=>p.g.includes('mates')?EX.filter(x=>x[0]==='chau'||!/bombilla/i.test(p.t)):p.g[0]==='ter'?EX.filter(x=>!/bombilla/i.test(p.t)||x[0]==='chau'):['box','bom'].includes(p.g[0])?EX.filter(x=>x[0]==='chau'):[];
+function extras(p){const s=sel[p.id]||[],X=exFor(p);return !X.length?'': `<div class="ex"><b>Sumale:</b>${X.map(([k,l,v])=>`<label><input type="checkbox" data-id="${p.id}" data-x="${k}" ${s.includes(k)?'checked':''}>${l}<em>+${money(v)}</em></label>`).join('')}</div>`}
 const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function draw(){
  const nq=norm(q);
- const list=P.filter(p=>(cat==='all'||p.g.includes(cat))&&(cat!=='mates'||p.g.includes(sub))&&(!nq||norm(p.t+' '+p.d).includes(nq)));
- const SO={new:(a,b)=>b._i-a._i,old:(a,b)=>a._i-b._i,lo:(a,b)=>a.p-b.p||a._i-b._i,hi:(a,b)=>b.p-a.p||a._i-b._i};list.sort(SO[ord]||SO.new);
- $('grid').innerHTML=list.length?list.map(p=>`<article class="card"><div class="ph"><img loading="lazy" src="${esc(p.img)}" alt="${esc(p.t)}">${(p.imgs||[]).length>1?`<button class="gnav" data-gal="${p.id}" aria-label="Ver otra foto">1/${p.imgs.length} ›</button>`:''}</div><div class="bd"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="row"><span class="price">${money(p.p)}</span><span id="c_${p.id}">${ctrl(p.id)}</span></div>${extras(p)}</div></article>`).join(''):'<p class="empty">No encontramos productos con esa búsqueda.</p>';
+ const list=P.filter(p=>(cat==='all'||p.g.includes(cat))&&(cat!=='mates'||p.g.includes(sub))&&(!maxP||p.p<=maxP)&&(!nq||nq.split(/\s+/).every(w=>norm(p.t+' '+p.d).includes(w))));
+ const SO={top:(a,b)=>topOf(a.id)-topOf(b.id)||b._i-a._i,new:(a,b)=>b._i-a._i,old:(a,b)=>a._i-b._i,lo:(a,b)=>a.p-b.p||a._i-b._i,hi:(a,b)=>b.p-a.p||a._i-b._i};list.sort(SO[ord]||SO.top);
+ $('grid').innerHTML=list.length?list.map(p=>`<article class="card" id="p-${p.id}"><div class="ph"><img loading="lazy" src="${esc(p.img)}" alt="${esc(p.t)}">${(p.imgs||[]).length>1?`<button class="gnav" data-gal="${p.id}" aria-label="Ver otra foto">1/${p.imgs.length} ›</button>`:''}</div><div class="bd"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="row"><span class="price">${money(p.p)}</span><span id="c_${p.id}">${ctrl(p.id)}</span></div>${extras(p)}</div></article>`).join(''):`<p class="empty">No encontramos productos así. <a href="https://wa.me/${WA}?text=${encodeURIComponent('¡Hola Mateiko! Estoy buscando: '+(q||'un regalo'))}">Preguntanos por WhatsApp</a> y te ayudamos.</p>`;
  drawCart();
 }
 const GN={mate:'mate',termo:'termo',vaso:'vaso térmico'},FN=new Proxy({},{get:(_,k)=>fdef(k)[1]}),IN={corazon:'corazón',estrella:'estrella',pelota:'pelota',sol:'sol','':'sin detalle'};
@@ -535,24 +583,27 @@ function drawCart(){
  $('count').textContent=n;$('total').textContent=money(t);$('fabTotal').textContent=money(t)+' ('+n+')';
  $('fab').classList.toggle('on',n>0&&!$('sheet').classList.contains('on'));
  const nom=$('nombre').value.trim(),com=$('coment').value.trim();
- const msg=`¡Hola Mateiko! Quiero hacer este pedido:\n${lines.join('\n')}\n\nTotal: ${money(t)}\nEntrega: ${$('entrega').value}`+(gimgN?`\n(Ahora les mando ${gimgN} imagen${gimgN>1?'es':''} para el grabado)`:'')+(nom?`\nNombre: ${nom}`:'')+(com?`\nComentario: ${com}`:'');
+ const msg=`¡Hola Mateiko! Quiero hacer este pedido:\n${lines.join('\n')}\n\nTotal: ${money(t)}\nEntrega: ${$('entrega').value}`+($('pago').value?`\nPago: ${$('pago').value}`:'')+(gimgN?`\n(Ahora les mando ${gimgN} imagen${gimgN>1?'es':''} para el grabado)`:'')+(nom?`\nNombre: ${nom}`:'')+(com?`\nComentario: ${com}`:'');
  $('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
  $('send').setAttribute('aria-disabled',n?'false':'true');
+ {const has=g=>ks.some(k=>{if(k.startsWith('G:'))return false;const p=P.find(x=>x.id===k.split('|')[0]);return p&&g.some(x=>p.g.includes(x))});const need={mate:['mates','box'],termo:['ter'],vaso:['vas','tmc']},go={mate:'mates',termo:'ter',vaso:'vas'};const m=[...new Set(ks.filter(k=>k.startsWith('G:')&&gx[k]).map(k=>gx[k].prod))].find(x=>!has(need[x]));$('gfalta').hidden=!m;if(m)$('gfalta').innerHTML=`Los $7.000 son por el grabado. ¿Ya elegiste el ${GN[m]}?<button type="button" data-falta="${go[m]}">Elegir ${GN[m]}</button>`}
  const gn=$('gnote');if(gn){gn.hidden=!gimgN;gn.textContent=`📎 Después de enviar el mensaje, adjuntá en el mismo chat tus ${gimgN} imagen${gimgN>1?'es':''} en el orden en que las subiste (1, 2, 3…).`}
 }
 function upd(k,a){cart[k]=Math.max(0,(cart[k]||0)+(a==='+'?1:-1));if(!cart[k]){delete cart[k];if(k.startsWith('G:'))delete gx[k]}save();if(!k.startsWith('G:')){const id=k.split('|')[0];const s=$('c_'+id);if(s)s.innerHTML=ctrl(id)}drawCart()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)upd(b.dataset.k,b.dataset.a)});
 document.addEventListener('change',e=>{const c=e.target.closest('input[data-x]');if(!c)return;const id=c.dataset.id,x=c.dataset.x;const s=new Set(sel[id]||[]);c.checked?s.add(x):s.delete(x);sel[id]=[...s];const sp=$('c_'+id);if(sp)sp.innerHTML=ctrl(id)});
 function open(v){$('sheet').classList.toggle('on',v);$('ov').classList.toggle('on',v);drawCart()}
+$('gfalta').addEventListener('click',e=>{const b=e.target.closest('[data-falta]');if(b){open(false);setCat(b.dataset.falta,true)}});
 $('openCart').onclick=()=>open(true);$('fab').onclick=()=>open(true);$('close').onclick=()=>open(false);$('ov').onclick=()=>open(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
-['nombre','entrega','coment'].forEach(i=>$(i).addEventListener('input',drawCart));
+['nombre','entrega','pago','coment'].forEach(i=>$(i).addEventListener('input',drawCart));
 $('grid').addEventListener('click',e=>{const b=e.target.closest('[data-gal]');if(!b)return;const p=P.find(x=>x.id===b.dataset.gal);if(!p)return;const i=((+b.dataset.i||0)+1)%p.imgs.length;b.dataset.i=i;b.closest('.ph').querySelector('img').src=p.imgs[i];b.textContent=`${i+1}/${p.imgs.length} ›`});
 addEventListener('claude:export',e=>e.detail.setRows('#grid',P.map(p=>({Producto:p.t,Precio:money(p.p),Descripción:p.d}))));
 draw();
+/* Enlaces directos: #box, #ter, #mates… abren la categoría; #p-imp3 lleva a un producto */
+function hashGo(){const x=location.hash.slice(1);if(CATS.some(c=>c[0]===x))setCat(x,true);else if(/^p-/.test(x)){const c=document.getElementById(x);if(c)c.scrollIntoView()}}
+addEventListener('hashchange',hashGo);hashGo();
 }
 </script>
 </body>
 </html>
-
-</body></html>

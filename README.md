@@ -13,7 +13,7 @@ Es una página estática: no necesita instalar nada.
 
 - `index.html`: la página completa (diseño, carrito, probador de grabado y taller).
 - `products.js`: la lista de productos (nombre, precio minorista, descripción, fotos y categoría).
-- `img/`: fotos de los productos, el logo y la mascota animada (`mk-anim4.webp`).
+- `img/`: fotos de los productos, el logo y la mascota animada (`mk-anim5.webp`).
 
 ## Cómo editar un producto
 
@@ -26,3 +26,15 @@ Abrí `products.js`. Cada producto se ve así:
 - `p` es el precio en pesos, sin puntos.
 - `g` es la categoría: `mates` + subcategoría (`imp`, `tor`, `cam`, `cri`, `tmc`, `ran`), o `box`, `ter`, `bom`, `can`, `vas`, `yer`.
 - `imgs` lista todas las fotos del producto (la página muestra un botón para pasarlas).
+
+## Ocultar un producto sin borrarlo
+
+Agregale `"off":1` en `products.js`. Para volver a mostrarlo, sacá esa marca. Hoy están ocultos los del Día de la Madre, los del Día del Padre, los rancheros sin stock y un box duplicado.
+
+## Avisos por fecha
+
+La franja roja de arriba sale de la lista `AVISOS` en `index.html`. Cada aviso desaparece solo en la fecha indicada.
+
+## Enlaces directos
+
+`/#box`, `/#mates`, `/#ter`, `/#bom`, `/#can`, `/#vas` y `/#yer` abren cada categoría. `/#p-imp3` lleva a un producto por su `id`.
