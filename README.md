@@ -14,6 +14,7 @@ Es una página estática: no necesita instalar nada.
 - `index.html`: la página completa (diseño, carrito, probador de grabado y taller).
 - `letras.js`: las 28 tipografías del probador, para que los archivos del Taller salgan con la letra real. Solo se carga al exportar.
 - `products.js`: la lista de productos (nombre, precio minorista, descripción, fotos y categoría).
+- `ficha.js`: textos y armado de la página de cada producto. `producto.js` y `producto.css`: el zoom y el diseño de esa página.
 - `img/`: fotos de los productos, el logo y la mascota animada (`mk-anim24.webp` en compu, 24 cuadros por segundo, y `mk-anim12-cel.webp` en celular, 12 cuadros por segundo).
 
 ## Cómo editar un producto
@@ -27,6 +28,14 @@ Abrí `products.js`. Cada producto se ve así:
 - `p` es el precio en pesos, sin puntos.
 - `g` es la categoría: `mates` + subcategoría (`imp`, `tor`, `cam`, `cri`, `tmc`, `ran`), o `box`, `ter`, `bom`, `can`, `vas`, `yer`.
 - `imgs` lista todas las fotos del producto (la página muestra un botón para pasarlas).
+
+## Una página por producto
+
+Cada producto tiene su página en `/producto/ID/` (por ejemplo `/producto/imp3/`), con foto ampliable, descripción, detalles, cuidados y envíos. `generar.js` las arma solo en cada publicación: al sumar un producto en `products.js` ya tiene la suya.
+
+La descripción larga se arma con el título y la descripción corta. Para escribirla a mano, agregá `dl:'Tu texto'` al producto (con `\n\n` entre párrafos).
+
+En `index.html`, no borres las marcas `/*<tienda>*/`: indican qué parte del pedido usan también esas páginas. Para verlas en tu compu: `node generar.js` y abrí la carpeta con un servidor local (`python3 -m http.server`).
 
 ## Ocultar un producto sin borrarlo
 
