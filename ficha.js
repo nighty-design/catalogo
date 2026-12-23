@@ -5,6 +5,9 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const money = n => '$' + String(n).replace(/\B(?=(\d{3})+$)/g, '.');
 const RUTA = { mates: 'mates', box: 'box', ter: 'termos', bom: 'bombillas', can: 'canastas', vas: 'vasos', yer: 'yerberos' };
 const NOMBRE = { mates: 'Mates', box: 'Box de regalo', ter: 'Termos', bom: 'Bombillas', can: 'Canastas', vas: 'Vasos y ferneteros', yer: 'Yerberos' };
+const fs = require('fs');
+// Foto chica, si existe y corresponde a la foto actual; si no, la grande
+const mini = f => { const m = f.replace(/img\/([^/]+)\.\w+$/, 'img/m/$1.webp'); return fs.existsSync(m) ? m : f; };
 const lista = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1];
 const may = s => s.charAt(0).toUpperCase() + s.slice(1);
 const todo = p => p.t + ' · ' + p.d;
@@ -119,7 +122,7 @@ function parecidos(p, P) {
   return P.filter(o => o !== p && o.g.includes(k)).concat(P.filter(o => o !== p && !o.g.includes(k) && o.g[0] === p.g[0]))
     .map(o => [o, (o.g.includes(k) ? 0 : 1e9) + Math.abs(o.p - p.p) + Math.abs(P.indexOf(o) - i) / 1000]).sort((a, b) => a[1] - b[1]).slice(0, 4).map(z => z[0]);
 }
-const tarjeta = (p, raiz) => `<article class="card"><div class="ph"><img loading="lazy" src="${raiz}${p.img}" alt="${esc(p.t)}"></div><div class="bd"><h3><a href="${raiz}producto/${p.id}/">${esc(p.t)}</a></h3><p>${esc(p.d)}</p><div class="row"><span class="price">${money(p.p)}</span></div></div></article>`;
+const tarjeta = (p, raiz) => `<article class="card"><div class="ph"><img loading="lazy" width="480" height="480" decoding="async" src="${raiz}${mini(p.img)}" alt="${esc(p.t)}"></div><div class="bd"><h3><a href="${raiz}producto/${p.id}/">${esc(p.t)}</a></h3><p>${esc(p.d)}</p><div class="row"><span class="price">${money(p.p)}</span></div></div></article>`;
 
 const WSP = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2Z"/></svg>';
 
@@ -164,8 +167,8 @@ ${cabecera}
 <nav class="miga" aria-label="Estás en"><a href="${R}">Inicio</a><span aria-hidden="true">›</span><a href="${R}${RUTA[c]}/">${NOMBRE[c]}</a></nav>
 <div class="pp2">
 <div class="gal">
-<button type="button" class="foto" id="foto" aria-label="Ampliar la foto"><img src="${R}${fotos[0]}" width="1024" height="1024" fetchpriority="high" alt="${esc(p.t)}"><span class="lupa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.500 15.500 21 21M10 7v6M7 10h6"/></svg>Ampliar</span></button>
-${fotos.length > 1 ? `<div class="minis" id="minis">${fotos.map((f, i) => `<button type="button" data-i="${i}" aria-pressed="${!i}" aria-label="Ver foto ${i + 1} de ${fotos.length}"><img src="${R}${f}" alt=""></button>`).join('')}</div>` : ''}
+<button type="button" class="foto" id="foto" aria-label="Ampliar la foto" style="background:#fff url(${R}${mini(fotos[0])}) center/cover"><img src="${R}${fotos[0]}" width="1024" height="1024" fetchpriority="high" alt="${esc(p.t)}"><span class="lupa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.500 15.500 21 21M10 7v6M7 10h6"/></svg>Ampliar</span></button>
+${fotos.length > 1 ? `<div class="minis" id="minis">${fotos.map((f, i) => `<button type="button" data-i="${i}" aria-pressed="${!i}" aria-label="Ver foto ${i + 1} de ${fotos.length}"><img src="${R}${mini(f)}" alt=""></button>`).join('')}</div>` : ''}
 </div>
 <div class="datos">
 <h1>${esc(p.t)}</h1>
@@ -194,6 +197,7 @@ ${fotos.length > 1 ? '<button type="button" class="vb ant" id="vAnt" aria-label=
 </div>
 <script src="${R}products.js"></script>
 <script src="${R}tienda.js"></script>
+<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":".card h3 a"},"eagerness":"moderate"}]}</script>
 </body>
 </html>
 `;

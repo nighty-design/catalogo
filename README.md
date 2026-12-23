@@ -15,7 +15,8 @@ Es una página estática: no necesita instalar nada.
 - `letras.js`: las 28 tipografías del probador, para que los archivos del Taller salgan con la letra real. Solo se carga al exportar.
 - `products.js`: la lista de productos (nombre, precio minorista, descripción, fotos y categoría).
 - `ficha.js`: textos y armado de la página de cada producto. `producto.js` y `producto.css`: el zoom y el diseño de esa página.
-- `img/`: fotos de los productos, el logo y la mascota animada (`mk-anim24.webp` en compu, 24 cuadros por segundo, y `mk-anim12-cel.webp` en celular, 12 cuadros por segundo).
+- `img/`: fotos de los productos, el logo y la mascota animada (`mk-anim24` en compu y `mk-anim12-cel` en celular; `.avif` es la liviana y `.webp` el respaldo). Al principio se ve `mk-quieto.webp`.
+- `img/m/`: fotos chicas para el catálogo. Al sumar o cambiar fotos, corré `python3 miniaturas.py`. Si no, se usa la foto grande, que tarda más.
 
 ## Cómo editar un producto
 

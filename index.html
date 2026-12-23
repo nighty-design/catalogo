@@ -23,7 +23,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Rubik:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Dancing+Script:wght@700&family=Rye&family=Montserrat:wght@800&family=Pacifico&family=Lobster&family=Great+Vibes&family=Bebas+Neue&family=Abril+Fatface&family=Permanent+Marker&family=Amatic+SC:wght@700&family=Alfa+Slab+One&family=Satisfy&family=Righteous&family=Oswald:wght@600&family=Caveat:wght@700&family=Anton&family=Bangers&family=Cinzel:wght@700&family=Alex+Brush&family=Allura&family=Sacramento&family=Parisienne&family=Yellowtail&family=Special+Elite&family=Archivo+Black&family=Bungee&family=Fredoka:wght@600&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light;--or:#f2761d;--or2:#ffa24a;--navy:#14275c;--blue:#1f5fbf;--cream:#fff3dc;--red:#e5412b;--ink:#14275c;--card:#fffaf0;--wa:#1faa53}
 *{box-sizing:border-box;min-width:0}
@@ -99,7 +98,7 @@ button,a.btn{font:inherit;cursor:pointer}
 <p>Mates, box grabados, termos y todo para el verano. Elegí, armá tu pedido y mandalo directo a nuestro WhatsApp.</p>
 <div class="cta"><a class="stamp" href="#grabados">Grabalo con tu nombre</a><a class="stamp alt" href="#productos" data-go="all">Ver catálogo</a></div>
 </div>
-<div class="logo" role="img" aria-label="Mascota de Mateiko: un mate con gorra que sostiene el cartel de Mateiko"><picture><source srcset="img/mk-quieto.webp" media="(prefers-reduced-motion:reduce)"><source srcset="img/mk-anim12-cel.webp" media="(max-width:700px)"><img src="img/mk-anim24.webp" width="480" height="518" fetchpriority="high" alt=""></picture></div>
+<div class="logo" role="img" aria-label="Mascota de Mateiko: un mate con gorra que sostiene el cartel de Mateiko"><img id="masc" src="img/mk-quieto.webp" width="480" height="518" fetchpriority="high" alt=""></div>
 </div>
 </section>
 
@@ -423,6 +422,8 @@ const CATS=[['all','Todo'],['mates','Mates'],['box','Box'],['ter','Termos'],['bo
 const SUBC=[['mates','Todos los mates'],['imp','Imperiales'],['tor','Torpedos'],['cam','Camioneros'],['cri','Criollo'],['tmc','Térmicos'],['ran','Rancheros']];
 const SUBS={all:'Elegí, sumale bombilla o chaulata si querés, y enviá el pedido por WhatsApp.',mates:'Todos nuestros mates. Filtrá por tipo.',imp:'Virola ancha de metal: el clásico argentino.',tor:'Forma redondeada y compacta, gran capacidad.',cam:'Boca ancha y base firme, para cebar cómodo.',cri:'Calabaza natural, bien tradicional.',tmc:'Acero inoxidable: prácticos y fáciles de limpiar.',ran:'Pintados a mano, estilo campo.',box:'Mate, caja de presentación y bombilla, listos para regalar.',ter:'Para que el agua siempre esté a punto.',bom:'De acero, bronce y alpaca.',can:'Canastas materas para llevar todo tu equipo.',vas:'Vasos y ferneteros para cada juntada.',yer:'Latas y juegos de yerbero y azucarero.'};
 const $=id=>document.getElementById(id);
+/* foto chica para tarjetas y pedido (miniaturas.py); si falta, se usa la grande */
+const foto=(f,mas='')=>`<img${mas} src="${esc(f.replace(/img\/([^/]+)\.\w+$/,'img/m/$1.webp'))}" data-f="${esc(f)}" onerror="this.onerror=null;this.src=this.dataset.f"`;
 const money=n=>'$'+n.toLocaleString('es-AR');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let cart={},gx={},sel={},cat=document.documentElement.dataset.cat||'all',sub='mates',q='',ord='top',maxP=0;
@@ -627,7 +628,14 @@ $('gadd').onclick=()=>{scene(true);const d=curD();const t1=d.T.top?d.T.top.t:'',
 function chatLinks(){const t1=$('gtxt').value.trim();const t=`¡Hola Mateiko! Quiero consultar por un grabado personalizado en ${GN[G.prod]}.`+(t1?` La idea es: "${t1}".`:'')+(G.ex.some(o=>o.t)?` Con estas palabras: ${G.ex.filter(o=>o.t).map(o=>'"'+o.t+'"').join(', ')}.`:'');const u='https://wa.me/'+WA+'?text='+encodeURIComponent(t);$('chatLab').href=u;$('chatTop').href=u}
 $('chatLab').addEventListener('pointerdown',chatLinks);$('chatTop').addEventListener('pointerdown',chatLinks);$('chatLab').addEventListener('focus',chatLinks);
 {const msgs=['¡Nombres!','¡Frases!','¡Tu logo!','¡Escudos!','¡Dibujos!','¡Lo que quieras!'];let i=0;setInterval(()=>{const b=$('bubble');b.style.opacity=0;setTimeout(()=>{i=(i+1)%msgs.length;b.textContent=msgs[i];b.style.opacity=1},300)},2200)}
-resetPos();thumbs();document.fonts&&document.fonts.ready.then(()=>scene());scene();
+resetPos();thumbs();scene();
+/* Las 28 letras del probador se bajan recién cuando la persona se acerca al probador, después de cargar la página */
+const LETRAS='https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Dancing+Script:wght@700&family=Rye&family=Montserrat:wght@800&family=Pacifico&family=Lobster&family=Great+Vibes&family=Bebas+Neue&family=Abril+Fatface&family=Permanent+Marker&family=Amatic+SC:wght@700&family=Alfa+Slab+One&family=Satisfy&family=Righteous&family=Oswald:wght@600&family=Caveat:wght@700&family=Anton&family=Bangers&family=Cinzel:wght@700&family=Alex+Brush&family=Allura&family=Sacramento&family=Parisienne&family=Yellowtail&family=Special+Elite&family=Archivo+Black&family=Bungee&family=Fredoka:wght@600&display=swap';
+const cargada=new Promise(r=>document.readyState==='complete'?r():addEventListener('load',()=>r(),{once:true}));
+new IntersectionObserver((es,o)=>{if(!es.some(e=>e.isIntersecting))return;o.disconnect();cargada.then(()=>{const l=document.createElement('link');l.rel='stylesheet';l.href=LETRAS;l.onload=()=>{scene(true);document.fonts.ready.then(()=>scene(true))};document.head.appendChild(l)})},{rootMargin:'200px'}).observe($('taller').hidden?eng:$('taller'));
+/* La mascota se ve quieta al instante y se anima cuando ya cargó lo demás */
+cargada.then(()=>{const m=$('masc'),c=navigator.connection||{};if(!m||c.saveData||/2g|3g/.test(c.effectiveType||'')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const n=ROOT+'img/mk-anim'+(matchMedia('(max-width:700px)').matches?'12-cel':'24');const prueba=ext=>{const i=new Image();i.onload=()=>{m.src=i.src};if(ext==='.avif')i.onerror=()=>prueba('.webp');i.src=n+ext};setTimeout(()=>prueba('.avif'),600)});
 
 /* ---------- Taller (uso interno: exportar PDF / PNG / SVG) ---------- */
 const T={d:null,src:[]};
@@ -685,11 +693,17 @@ const exFor=p=>p.g.includes('mates')?EX.filter(x=>x[0]==='chau'||!/bombilla/i.te
 function extras(p){const s=sel[p.id]||[],X=exFor(p);return !X.length?'': `<details class="ex"${s.length||matchMedia('(min-width:601px)').matches?' open':''}><summary>Sumale</summary>${X.map(([k,l,v])=>`<label><input type="checkbox" data-id="${p.id}" data-x="${k}" ${s.includes(k)?'checked':''}><span>${l}</span><em>+${money(v)}</em></label>`).join('')}</details>`}
 /*</tienda>*/
 const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let tanda=0,resto=()=>{}; // las primeras tarjetas salen ya; el resto, de a poco, para no trabar la página
 function draw(){
  const nq=norm(q);
  const list=P.filter(p=>(cat==='all'||p.g.includes(cat))&&(cat!=='mates'||p.g.includes(sub))&&(!maxP||p.p<=maxP)&&(!nq||nq.split(/\s+/).every(w=>norm(p.t+' '+p.d).includes(w))));
  const SO={top:(a,b)=>topOf(a.id)-topOf(b.id)||b._i-a._i,new:(a,b)=>b._i-a._i,old:(a,b)=>a._i-b._i,lo:(a,b)=>a.p-b.p||a._i-b._i,hi:(a,b)=>b.p-a.p||a._i-b._i};list.sort(SO[ord]||SO.top);
- $('grid').innerHTML=list.length?list.map(p=>`<article class="card" id="p-${p.id}"><div class="ph"><img loading="lazy" src="${esc(p.img)}" alt="${esc(p.t)}">${(p.imgs||[]).length>1?`<button class="gnav" data-gal="${p.id}" aria-label="Ver otra foto">1/${p.imgs.length} ›</button>`:''}</div><div class="bd"><h3><a href="${ROOT}producto/${p.id}/">${esc(p.t)}</a></h3><p>${esc(p.d)}</p><span class="ver" aria-hidden="true">Ver detalles ›</span><div class="row"><span class="price">${money(p.p)}</span><span id="c_${p.id}">${ctrl(p.id)}</span></div>${extras(p)}</div></article>`).join(''):`<p class="empty">No encontramos productos así. <a href="https://wa.me/${WA}?text=${encodeURIComponent('¡Hola Mateiko! Estoy buscando: '+(q||'un regalo'))}">Preguntanos por WhatsApp</a> y te ayudamos.</p>`;
+ const una=(p,i)=>`<article class="card" id="p-${p.id}"><div class="ph">${foto(p.img,(i<4?'':' loading="lazy"')+' width="480" height="480" decoding="async"')} alt="${esc(p.t)}">${(p.imgs||[]).length>1?`<button class="gnav" data-gal="${p.id}" aria-label="Ver otra foto">1/${p.imgs.length} ›</button>`:''}</div><div class="bd"><h3><a href="${ROOT}producto/${p.id}/">${esc(p.t)}</a></h3><p>${esc(p.d)}</p><span class="ver" aria-hidden="true">Ver detalles ›</span><div class="row"><span class="price">${money(p.p)}</span><span id="c_${p.id}">${ctrl(p.id)}</span></div>${extras(p)}</div></article>`;
+ clearTimeout(tanda);let puestas=24;resto=()=>{};
+ $('grid').innerHTML=list.length?list.slice(0,puestas).map(una).join(''):`<p class="empty">No encontramos productos así. <a href="https://wa.me/${WA}?text=${encodeURIComponent('¡Hola Mateiko! Estoy buscando: '+(q||'un regalo'))}">Preguntanos por WhatsApp</a> y te ayudamos.</p>`;
+ const sumar=n=>{$('grid').insertAdjacentHTML('beforeend',list.slice(puestas,puestas+n).map((p,i)=>una(p,puestas+i)).join(''));puestas+=n};
+ resto=()=>{clearTimeout(tanda);if(puestas<list.length)sumar(list.length)};
+ const sigue=()=>{sumar(24);if(puestas<list.length)tanda=setTimeout(sigue,60)};if(puestas<list.length)tanda=setTimeout(sigue,250);
  drawCart();
 }
 /*<tienda>*/
@@ -699,7 +713,7 @@ function drawCart(){
  let n=0,t=0,gimgN=0;const lines=[];
  $('items').innerHTML=ks.length?ks.map(k=>{const c=cart[k],u=unit(k);
   if(k.startsWith('G:')){const g=gx[k];if(!g)return'';n+=c;t+=c*u;const dn=g.dir?` (${g.dir==='h'?'horizontal':'vertical'})`:'';lines.push(`• ${c} x Grabado personalizado en ${GN[g.prod]}${dn}: ${g.desc||'"'+g.txt+'"'} (letra ${FN[g.font]}, ${IN[g.icon]}${g.n?`, ${g.n} imagen${g.n>1?'es':''} que adjunto en orden`:''}) (${money(c*u)})`);if(g.code)lines.push(`   Código de diseño: ${g.code}`);if(g.n)gimgN+=g.n;const th=(GIMG[k]||[]).map(s=>`<img src="${s}" alt="" style="width:28px;height:28px;object-fit:contain;background:#fff;border-radius:4px;margin:2px 2px 0 0">`).join('');return `<div class="it"><div class="gi">Grabado</div><div><b>Grabado en ${GN[g.prod]}${dn}</b><small><i>${esc(g.desc||'"'+g.txt+'"')} · ${FN[g.font]} · ${IN[g.icon]}${g.n?` · ${g.n} img.`:''}</i>${th?`<span style="display:block">${th}</span>`:''}${money(u)} c/u</small></div><div class="qty"><button data-a="-" data-k="${k}" aria-label="Quitar uno">−</button><span>${c}</span><button data-a="+" data-k="${k}" aria-label="Agregar uno">+</button></div></div>`}
-  const [id,e]=k.split('|');const p=P.find(x=>x.id===id);if(!p)return'';n+=c;t+=c*u;const ex=(e?e.split(','):[]).map(x=>(EX.find(z=>z[0]===x)||[0,''])[1]);lines.push(`• ${c} x ${p.t}${ex.length?' + '+ex.join(' + '):''} (${money(c*u)})`);return `<div class="it"><img src="${esc(p.img)}" alt=""><div><b>${esc(p.t)}</b><small>${ex.length?`<i>+ ${esc(ex.join(' + '))}</i>`:''}${money(u)} c/u</small></div><div class="qty"><button data-a="-" data-k="${k}" aria-label="Quitar uno">−</button><span>${c}</span><button data-a="+" data-k="${k}" aria-label="Agregar uno">+</button></div></div>`}).join(''):'<p class="empty">Todavía no agregaste productos. Elegí lo que te guste del catálogo.</p>';
+  const [id,e]=k.split('|');const p=P.find(x=>x.id===id);if(!p)return'';n+=c;t+=c*u;const ex=(e?e.split(','):[]).map(x=>(EX.find(z=>z[0]===x)||[0,''])[1]);lines.push(`• ${c} x ${p.t}${ex.length?' + '+ex.join(' + '):''} (${money(c*u)})`);return `<div class="it">${foto(p.img)} alt=""><div><b>${esc(p.t)}</b><small>${ex.length?`<i>+ ${esc(ex.join(' + '))}</i>`:''}${money(u)} c/u</small></div><div class="qty"><button data-a="-" data-k="${k}" aria-label="Quitar uno">−</button><span>${c}</span><button data-a="+" data-k="${k}" aria-label="Agregar uno">+</button></div></div>`}).join(''):'<p class="empty">Todavía no agregaste productos. Elegí lo que te guste del catálogo.</p>';
  $('count').textContent=n;$('total').textContent=money(t);$('fabTotal').textContent=money(t)+' ('+n+')';
  $('fab').classList.toggle('on',n>0&&!$('sheet').classList.contains('on'));
  const nom=$('nombre').value.trim(),com=$('coment').value.trim();
@@ -718,11 +732,12 @@ $('openCart').onclick=()=>open(true);$('fab').onclick=()=>open(true);$('close').
 document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
 ['nombre','entrega','coment'].forEach(i=>$(i).addEventListener('input',drawCart));
 /*</tienda>*/
-$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-gal]');if(!b)return;const p=P.find(x=>x.id===b.dataset.gal);if(!p)return;const i=((+b.dataset.i||0)+1)%p.imgs.length;b.dataset.i=i;b.closest('.ph').querySelector('img').src=p.imgs[i];b.textContent=`${i+1}/${p.imgs.length} ›`});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-gal]');if(!b)return;const p=P.find(x=>x.id===b.dataset.gal);if(!p)return;const i=((+b.dataset.i||0)+1)%p.imgs.length;b.dataset.i=i;{const m=b.closest('.ph').querySelector('img'),t=document.createElement('template');t.innerHTML=foto(p.imgs[i])+'>';const nu=t.content.firstChild;nu.alt=m.alt;m.replaceWith(nu)}b.textContent=`${i+1}/${p.imgs.length} ›`});
 addEventListener('claude:export',e=>e.detail.setRows('#grid',P.map(p=>({Producto:p.t,Precio:money(p.p),Descripción:p.d}))));
 draw();
 /* Enlaces directos: #box, #ter, #mates… abren la categoría; #p-imp3 lleva a un producto */
-function hashGo(){const x=location.hash.slice(1);if(CATS.some(c=>c[0]===x))setCat(x,true);else if(/^p-/.test(x)){const c=document.getElementById(x);if(c)c.scrollIntoView()}}
+document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))resto()});
+function hashGo(){const x=location.hash.slice(1);if(x)resto();if(CATS.some(c=>c[0]===x))setCat(x,true);else if(/^p-/.test(x)){const c=document.getElementById(x);if(c)c.scrollIntoView()}}
 addEventListener('hashchange',hashGo);
 /* Al volver desde un producto, el catálogo queda como estaba: categoría, búsqueda, filtros y altura */
 const LUGAR='mk_lugar:'+location.pathname;
@@ -732,9 +747,10 @@ if(lugar&&CATS.some(c=>c[0]===lugar.cat)){
  if(lugar.cat!==cat)setCat(lugar.cat,false);
  if(lugar.sub!==sub){const b=document.querySelector(`#subs [data-s="${lugar.sub}"]`);if(b)b.click()}
  $('q').value=lugar.q||'';q=$('q').value.trim();ord=lugar.ord;$('ord').value=ord;maxP=lugar.maxP;$('precio').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.m===maxP));
- draw();scrollTo({top:lugar.y,behavior:'instant'});
+ draw();resto();scrollTo({top:lugar.y,behavior:'instant'});
 }else hashGo();
 }
 </script>
+<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":".card h3 a"},"eagerness":"moderate"}]}</script>
 </body>
 </html>

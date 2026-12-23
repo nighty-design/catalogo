@@ -5,6 +5,11 @@ const ficha = require('./ficha.js');
 const URL_BASE = 'https://mateikogh.netlify.app/';
 const html = fs.readFileSync('index.html', 'utf8');
 const P = new Function(fs.readFileSync('products.js', 'utf8') + ';return P')().filter(p => !p.off);
+// Si se cambió una foto y no se rehízo su miniatura, se descarta la vieja: la página usa la foto grande
+if (fs.existsSync('img/m/lista.json')) for (const [m, [f, sha]] of Object.entries(JSON.parse(fs.readFileSync('img/m/lista.json', 'utf8')))) {
+  const vale = fs.existsSync(f) && require('crypto').createHash('sha1').update(fs.readFileSync(f)).digest('hex') === sha;
+  if (!vale && fs.existsSync('img/m/' + m)) { fs.unlinkSync('img/m/' + m); console.log('miniatura vieja, corré miniaturas.py:', f); }
+}
 const PAGS = [
   ['mates', 'mates', 'Mates imperiales, torpedos y camioneros', 'Mates de algarrobo, calabaza, cuero y acero. Los que quieras, con grabado láser.'],
   ['box', 'box', 'Box de regalo con mate y bombilla', 'Caja de presentación, mate y bombilla, para regalar en cumpleaños, fiestas o a tu equipo de trabajo.'],
