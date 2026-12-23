@@ -1,9 +1,15 @@
-// Arma una página por categoría (/box/, /termos/…) a partir de index.html y products.js.
+// Arma una página por categoría (/box/, /termos/…) y una por producto (/producto/ID/) a partir de index.html y products.js.
 // Netlify lo ejecuta solo en cada publicación: no hay que editar esas carpetas a mano.
 const fs = require('fs');
+const ficha = require('./ficha.js');
 const URL_BASE = 'https://mateikogh.netlify.app/';
 const html = fs.readFileSync('index.html', 'utf8');
 const P = new Function(fs.readFileSync('products.js', 'utf8') + ';return P')().filter(p => !p.off);
+// Si se cambió una foto y no se rehízo su miniatura, se descarta la vieja: la página usa la foto grande
+if (fs.existsSync('img/m/lista.json')) for (const [m, [f, sha]] of Object.entries(JSON.parse(fs.readFileSync('img/m/lista.json', 'utf8')))) {
+  const vale = fs.existsSync(f) && require('crypto').createHash('sha1').update(fs.readFileSync(f)).digest('hex') === sha;
+  if (!vale && fs.existsSync('img/m/' + m)) { fs.unlinkSync('img/m/' + m); console.log('miniatura vieja, corré miniaturas.py:', f); }
+}
 const PAGS = [
   ['mates', 'mates', 'Mates imperiales, torpedos y camioneros', 'Mates de algarrobo, calabaza, cuero y acero. Los que quieras, con grabado láser.'],
   ['box', 'box', 'Box de regalo con mate y bombilla', 'Caja de presentación, mate y bombilla, para regalar en cumpleaños, fiestas o a tu equipo de trabajo.'],
@@ -14,7 +20,6 @@ const PAGS = [
   ['yerberos', 'yer', 'Yerberos y azucareros', 'Latas, chaulatas y juegos de yerbero y azucarero.'],
 ];
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const money = n => '$' + String(n).replace(/\B(?=(\d{3})+$)/g, '.');
 function cambiar(s, a, b) {
   const n = typeof a === 'string' ? s.split(a).length - 1 : (s.match(new RegExp(a.source, 'g')) || []).length;
   if (n !== 1) throw new Error(`Esperaba 1 vez y encontré ${n}: ${a}`);
@@ -40,7 +45,7 @@ for (const [ruta, cat, h1, texto] of PAGS) {
   s = cambiar(s, /<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`);
   s = cambiar(s, /<h2 id="catTitle">[^<]*<\/h2>/, `<h1 id="catTitle">${esc(h1)}</h1>`);
   s = cambiar(s, /<p class="sub" id="catSub">[^<]*<\/p>/, `<p class="sub" id="catSub">${esc(texto)}</p>`);
-  s = cambiar(s, '<div class="grid" id="grid"></div>', '<div class="grid" id="grid">' + lista.map(p => `<article class="card"><div class="ph"><img loading="lazy" src="img/${p.img.slice(4)}" alt="${esc(p.t)}"></div><div class="bd"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><span class="price">${money(p.p)}</span></div></article>`).join('') + '</div>');
+  s = cambiar(s, '<div class="grid" id="grid"></div>', '<div class="grid" id="grid">' + lista.map(p => ficha.tarjeta(p, '../')).join('') + '</div>');
   s = s.replace(/(src|srcset|href)="(img\/|products\.js|(?:mates|box|termos|bombillas|canastas|vasos|yerberos)\/")/g, '$1="../$2');
   s = cambiar(s, '<img src="../img/logo-chico.webp" width="39"', '<a href="../" aria-label="Ir al inicio"><img src="../img/logo-chico.webp" width="39"');
   s = cambiar(s, 'alt="Logo Mateiko">', 'alt="Logo Mateiko"></a>');
@@ -48,5 +53,23 @@ for (const [ruta, cat, h1, texto] of PAGS) {
   fs.writeFileSync(ruta + '/index.html', s);
   console.log(ruta, lista.length);
 }
+// ---------- Una página por producto ----------
+// La cabecera, el pie, los estilos y el pedido salen de index.html, así se editan en un solo lugar
+const entre = (a, b) => { const i = html.indexOf(a), j = html.indexOf(b, i); if (i < 0 || j < 0) throw new Error('No encontré en index.html: ' + a); return html.slice(i, j + b.length); };
+const raiz = s => s.replace(/(src|href)="(?!https?:|#|\/)/g, '$1="../../').replace(/href="#(grabados|productos|taller)"/g, 'href="../../#$1"');
+const estilos = [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m => m[1]).filter(c => !/^\s*(\.taller|\.cats|\[hidden\])/.test(c));
+fs.writeFileSync('tienda.css', '/* Generado por generar.js: no editar */\n[hidden]{display:none!important}\n' + estilos.join('\n'));
+const partes = [...html.matchAll(/\/\*<tienda>\*\/([\s\S]*?)\/\*<\/tienda>\*\//g)].map(m => m[1]);
+if (partes.length !== 4) throw new Error('Esperaba 4 partes <tienda> en index.html y encontré ' + partes.length);
+fs.writeFileSync('tienda.js', '/* Generado por generar.js: no editar */\n{\n' + partes.join('\n') + '\nconst GIMG={};\n' + fs.readFileSync('producto.js', 'utf8') + '}\n');
+let cabecera = raiz(entre('<header class="top">', '</header>')).replace(/<img src="[^"]*logo-chico[^>]*>/, m => `<a href="../../" aria-label="Ir al inicio">${m}</a>`).replace('href="../../#info"', 'href="#info"');
+cabecera += '\n' + entre('<p class="aviso"', '</p>');
+const pie = raiz(entre('<footer>', '</aside>')), fuentes = entre('<link rel="preconnect"', 'Rubik:wght@400;500;700;800&display=swap">');
+fs.rmSync('producto', { recursive: true, force: true });
+for (const p of P) {
+  fs.mkdirSync('producto/' + p.id, { recursive: true });
+  fs.writeFileSync(`producto/${p.id}/index.html`, ficha.pagina(p, P, { base: URL_BASE, cabecera, pie, fuentes }));
+}
+console.log('productos', P.length);
 const hoy = new Date().toISOString().slice(0, 10);
-fs.writeFileSync('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ['', ...PAGS.map(p => p[0] + '/')].map(u => `<url><loc>${URL_BASE}${u}</loc><lastmod>${hoy}</lastmod></url>`).join('') + '</urlset>\n');
+fs.writeFileSync('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ['', ...PAGS.map(p => p[0] + '/'), ...P.map(p => `producto/${p.id}/`)].map(u => `<url><loc>${URL_BASE}${u}</loc><lastmod>${hoy}</lastmod></url>`).join('') + '</urlset>\n');
