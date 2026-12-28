@@ -15,7 +15,7 @@ Es una página estática: no necesita instalar nada.
 - `letras.js`: las 28 tipografías del probador, para que los archivos del Taller salgan con la letra real. Solo se carga al exportar.
 - `products.js`: la lista de productos (nombre, precio minorista, descripción, fotos y categoría).
 - `envios.js`: tarifas de Correo Argentino, zonas y pesos del cotizador de envíos.
-- `opiniones.js`: opiniones de compradores que se deslizan en la portada. Con la lista vacía, la sección no aparece.
+- `opinar/`: página aparte donde los compradores dejan su opinión. `netlify/functions/`: lo que la guarda y la muestra. `opiniones.js`: opiniones cargadas a mano.
 - `ficha.js`: textos y armado de la página de cada producto. `producto.js` y `producto.css`: el zoom y el diseño de esa página.
 - `img/`: fotos de los productos, el logo y la mascota animada (`mk-anim24` en compu y `mk-anim12-cel` en celular; `.avif` es la liviana y `.webp` el respaldo). Al principio se ve `mk-quieto.webp`.
 - `img/m/`: fotos chicas para el catálogo. Al sumar o cambiar fotos, corré `python3 miniaturas.py`. Si no, se usa la foto grande, que tarda más.
@@ -34,6 +34,14 @@ La web vive en dos cuentas tuyas: **GitHub** guarda los archivos y **Netlify** l
 **Si algo quedó mal:** en GitHub, *Commits* muestra cada cambio con lo que se tocó, para volver a dejarlo como estaba. En Netlify, la sección *Deploys* muestra si la publicación falló; en ese caso la web sigue mostrando la versión anterior.
 
 **Copia de seguridad:** en GitHub, *Code → Download ZIP* baja la web completa.
+
+## Opiniones de compradores
+
+Compartí https://mateikogh.netlify.app/opinar/. Lo que escriben aparece solo en la portada, en más o menos un minuto, con nombre y localidad. Se muestran las últimas 40 y la sección no aparece si no hay ninguna.
+
+Se frenan enlaces, teléfonos, insultos comunes y envíos repetidos. **Para sacar una** (insultos, spam o si la persona lo pide): entrá a https://mateikogh.netlify.app/opinar/?codigos, copiá su código y pegalo en `netlify/comun/ocultas.mjs`.
+
+Las opiniones se guardan en Netlify (*Blobs*, `opiniones`), no en GitHub.
 
 ## Cambiar las tarifas de envío
 

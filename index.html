@@ -109,10 +109,10 @@ button,a.btn{font:inherit;cursor:pointer}
 .ops .cinta{display:flex;overflow-x:auto;scrollbar-width:none;padding:4px 0 8px;cursor:grab}
 .ops .cinta::-webkit-scrollbar{display:none}
 .op{flex:none;width:min(290px,78vw);margin:0 0 0 16px;background:#fff;border:3px solid var(--navy);border-radius:18px;box-shadow:4px 4px 0 var(--navy);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.op{overflow-wrap:anywhere}
 .op blockquote{margin:0;font-size:16px;line-height:1.4;flex:1}
 .op figcaption{font-size:14px;line-height:1.3;color:#33437a}
 .op figcaption b{display:block;font-size:16px;color:var(--navy)}
-.op .est{color:#c8500a;font-size:18px;letter-spacing:2px;line-height:1}
 .op .ej{align-self:flex-start;background:var(--red);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px}
 </style>
 <section class="ops" id="ops" aria-label="Opiniones de compradores" hidden><div class="wrap cab"><h2>Lo que dicen quienes ya compraron</h2><button type="button" class="pausa" id="opPausa" aria-label="Pausar"></button></div><div class="cinta" id="opCinta" tabindex="0" role="group" aria-label="Opiniones, deslizá para ver más"></div></section>
@@ -763,10 +763,14 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 /* ---------- Opiniones: se deslizan solas, se frenan al tocarlas y se pueden mover con el dedo ---------- */
 if($('ops')){
  // en la vista previa, si todavía no hay opiniones, se ven tarjetas de ejemplo; en la web publicada nunca
- const ej=!OPINIONES.length&&/^(deploy-preview-|127\.|localhost)/.test(location.hostname);
- const L=ej?Array.from({length:4},()=>({t:'Acá va la opinión de un comprador, tal cual la escribió.',n:'Nombre',z:'Barrio',q:'qué compró'})):OPINIONES;
- if(L.length){
-  const C=$('opCinta'),B=$('opPausa'),una=(o,copia)=>`<figure class="op"${copia?' aria-hidden="true"':''}>${ej?'<span class="ej">EJEMPLO</span>':''}${o.e?`<span class="est" role="img" aria-label="${+o.e} de 5 estrellas">${'★'.repeat(o.e)}</span>`:''}<blockquote>“${esc(o.t)}”</blockquote><figcaption><b>${esc(o.n)}${o.z?', '+esc(o.z):''}</b>${o.q?'Compró: '+esc(o.q):''}</figcaption></figure>`;
+ const ej=/^(deploy-preview-|127\.|localhost)/.test(location.hostname);
+ // llegan de /opinar/; se recuerda la última lista para mostrarla al instante en la próxima visita
+ const armar=nuevas=>{const L=[...nuevas,...OPINIONES];if(L.length)mostrar(L,false);else if(ej)mostrar(Array.from({length:4},()=>({t:'Acá va la opinión de un comprador, tal cual la escribió.',n:'Nombre',z:'Localidad'})),true)};
+ let vistas=null;try{vistas=JSON.parse(localStorage.getItem('mk_op'))}catch(e){}
+ if(Array.isArray(vistas)&&vistas.length)armar(vistas);else vistas=null;
+ fetch('/api/opiniones').then(r=>r.ok?r.json():[]).catch(()=>[]).then(l=>{if(!Array.isArray(l))l=[];if(!vistas)armar(l);if(l.length)try{localStorage.setItem('mk_op',JSON.stringify(l))}catch(e){}else try{localStorage.removeItem('mk_op')}catch(e){}});
+ function mostrar(L,ej){
+  const C=$('opCinta'),B=$('opPausa'),una=(o,copia)=>`<figure class="op"${copia?' aria-hidden="true"':''}>${ej?'<span class="ej">EJEMPLO</span>':''}<blockquote>“${esc(o.t)}”</blockquote><figcaption><b>${esc(o.n)}${o.z?', '+esc(o.z):''}</b></figcaption></figure>`;
   $('ops').hidden=false;C.innerHTML=L.map(o=>una(o)).join('');
   const an=C.children[0].offsetWidth+16,vueltas=Math.ceil(Math.max(innerWidth,1920)/(an*L.length))+1;
   for(let i=1;i<vueltas;i++)C.insertAdjacentHTML('beforeend',L.map(o=>una(o,1)).join(''));
