@@ -765,25 +765,25 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 if($('ops')){
  // en la vista previa, si todavía no hay opiniones, se ven tarjetas de ejemplo; en la web publicada nunca
  const ej=/^(deploy-preview-|127\.|localhost)/.test(location.hostname);
- // llegan de /opinar/; se recuerda la última lista para mostrarla al instante en la próxima visita
- const armar=nuevas=>{const L=[...nuevas,...OPINIONES];if(L.length)mostrar(L,false);else if(ej)mostrar(Array.from({length:4},()=>({t:'Acá va la opinión de un comprador, tal cual la escribió.',n:'Nombre',z:'Localidad'})),true)};
- let vistas=null;try{vistas=JSON.parse(localStorage.getItem('mk_op'))}catch(e){}
- if(Array.isArray(vistas)&&vistas.length)armar(vistas);else vistas=null;
- fetch('/api/opiniones').then(r=>r.ok?r.json():[]).catch(()=>[]).then(l=>{if(!Array.isArray(l))l=[];if(!vistas)armar(l);if(l.length)try{localStorage.setItem('mk_op',JSON.stringify(l))}catch(e){}else try{localStorage.removeItem('mk_op')}catch(e){}});
- function mostrar(L,ej){
-  const C=$('opCinta'),B=$('opPausa'),una=(o,copia)=>`<figure class="op"${copia?' aria-hidden="true"':''}>${ej?'<span class="ej">EJEMPLO</span>':''}<blockquote>“${esc(o.t)}”</blockquote><figcaption><b>${esc(o.n)}${o.z?', '+esc(o.z):''}</b></figcaption></figure>`;
-  $('ops').hidden=false;C.innerHTML=L.map(o=>una(o)).join('');
-  const an=C.children[0].offsetWidth+16,vueltas=Math.ceil(Math.max(innerWidth,1920)/(an*L.length))+1;
-  for(let i=1;i<vueltas;i++)C.insertAdjacentHTML('beforeend',L.map(o=>una(o,1)).join(''));
-  const largo=()=>(C.children[0].offsetWidth+16)*L.length;
-  let anda=!matchMedia('(prefers-reduced-motion:reduce)').matches,ver=false,espera=0,encima=false,x=0,t0=0;
-  const boton=()=>{B.innerHTML=anda?'<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>':'<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>';B.setAttribute('aria-label',anda?'Pausar las opiniones':'Mover las opiniones')};
-  const paso=t=>{if(!ver)return;const dt=Math.min(50,t-t0);t0=t;if(anda&&!encima&&t>espera){if(Math.abs(C.scrollLeft-x)>2)x=C.scrollLeft;x+=dt*.035;if(x>=largo())x-=largo();C.scrollLeft=x}requestAnimationFrame(paso)};
-  new IntersectionObserver(es=>{const v=es[es.length-1].isIntersecting;if(v&&!ver){ver=true;t0=performance.now();requestAnimationFrame(paso)}else if(!v)ver=false}).observe(C);
-  const frena=()=>{espera=performance.now()+3000};['touchstart','touchmove','wheel','keydown'].forEach(n=>C.addEventListener(n,frena,{passive:true}));
-  C.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')encima=true});C.addEventListener('pointerleave',()=>{encima=false});
-  B.onclick=()=>{anda=!anda;espera=0;boton()};boton();
- }
+ // llegan de /opinar/. Se muestra al instante la última lista guardada y se cambia apenas llega la nueva
+ const C=$('opCinta'),B=$('opPausa'),una=(o,copia)=>`<figure class="op"${copia?' aria-hidden="true"':''}>${o.ej?'<span class="ej">EJEMPLO</span>':''}<blockquote>“${esc(o.t)}”</blockquote><figcaption><b>${esc(o.n)}${o.z?', '+esc(o.z):''}</b></figcaption></figure>`;
+ let n=0,vista='',pedido=0;
+ const largo=()=>(C.children[0].offsetWidth+16)*n;
+ const mostrar=nuevas=>{let L=[...nuevas,...OPINIONES];if(!L.length&&ej)L=Array.from({length:4},()=>({ej:1,t:'Acá va la opinión de un comprador, tal cual la escribió.',n:'Nombre',z:'Localidad'}));
+  const v=JSON.stringify(L);if(v===vista)return;vista=v;n=L.length;$('ops').hidden=!n;if(!n){C.innerHTML='';return}
+  C.innerHTML=L.map(o=>una(o)).join('');const vueltas=Math.ceil(Math.max(innerWidth,1920)/largo())+1;
+  for(let i=1;i<vueltas;i++)C.insertAdjacentHTML('beforeend',L.map(o=>una(o,1)).join(''));C.scrollLeft=0};
+ const pedir=()=>{pedido=Date.now();fetch('/api/opiniones').then(r=>r.ok?r.json():null).catch(()=>null).then(l=>{if(!Array.isArray(l)){if(!vista)mostrar([]);return}mostrar(l);try{localStorage.setItem('mk_op',JSON.stringify(l))}catch(e){}})};
+ try{const g=JSON.parse(localStorage.getItem('mk_op'));if(Array.isArray(g)&&g.length)mostrar(g)}catch(e){}
+ pedir();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-pedido>20000)pedir()});
+ addEventListener('pageshow',e=>{if(e.persisted)pedir()});
+ let anda=!matchMedia('(prefers-reduced-motion:reduce)').matches,ver=false,espera=0,encima=false,x=0,t0=0;
+ const boton=()=>{B.innerHTML=anda?'<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>':'<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>';B.setAttribute('aria-label',anda?'Pausar las opiniones':'Mover las opiniones')};
+ const paso=t=>{if(!ver)return;const dt=Math.min(50,t-t0);t0=t;if(anda&&n&&!encima&&t>espera){if(Math.abs(C.scrollLeft-x)>2)x=C.scrollLeft;x+=dt*.035;if(x>=largo())x-=largo();C.scrollLeft=x}requestAnimationFrame(paso)};
+ new IntersectionObserver(es=>{const v=es[es.length-1].isIntersecting;if(v&&!ver){ver=true;t0=performance.now();requestAnimationFrame(paso)}else if(!v)ver=false}).observe(C);
+ const frena=()=>{espera=performance.now()+3000};['touchstart','touchmove','wheel','keydown'].forEach(n=>C.addEventListener(n,frena,{passive:true}));
+ C.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')encima=true});C.addEventListener('pointerleave',()=>{encima=false});
+ B.onclick=()=>{anda=!anda;espera=0;boton()};boton();
 }
 
 /* ---------- Cotizador de envíos ---------- */
