@@ -2,7 +2,7 @@
 // Acá solo está la huella de la clave (SHA-256): con esto no se puede averiguar la clave.
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { sacadas, marcar, leer, claves, fecha } from '../../comun/datos.mjs';
-const HUELLA = Buffer.from('1deb71cc4161dda05f9bd90ec5ee1bba1332b039f0064b092799e09447774c71', 'hex');
+const HUELLA = Buffer.from('df3ba4426f159cbc07db576505a8c528e41f02d07c2b861b8dfd97c1bdb7733b', 'hex');
 const pasa = k => timingSafeEqual(createHash('sha256').update(k || '').digest(), HUELLA);
 const j = (d, status = 200) => Response.json(d, { status, headers: { 'Cache-Control': 'private, no-store' } });
 
