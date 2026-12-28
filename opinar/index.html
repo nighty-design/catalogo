@@ -45,7 +45,7 @@ legend{font-weight:700;padding:0;margin-bottom:4px}
 button,.btn{font:inherit;font-weight:800;background:var(--or);color:var(--navy);border:3px solid var(--navy);border-radius:14px;min-height:54px;padding:12px 18px;box-shadow:4px 4px 0 var(--navy);cursor:pointer;text-align:center;text-decoration:none;display:block;width:100%}
 button:disabled{opacity:.6;cursor:default}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.error{color:#b3261e;font-weight:700;margin:0}
+.error{color:#fff;background:#b3261e;border-radius:12px;padding:12px 14px;font-weight:700;margin:0}
 .op{margin:0 0 18px;background:#fff;border:3px solid var(--navy);border-radius:18px;box-shadow:4px 4px 0 var(--navy);padding:14px 16px;overflow-wrap:anywhere}
 .op blockquote{margin:0 0 8px}
 .op code{display:block;margin-top:8px;font-size:16px;background:var(--cream);padding:6px 10px;border-radius:8px;user-select:all}
@@ -89,14 +89,14 @@ button:disabled{opacity:.6;cursor:default}
 <script>
 const $=id=>document.getElementById(id);
 $('t').addEventListener('input',()=>$('c').textContent=$('t').value.length+' de 280');
-const error=(m,campo)=>{$('e').textContent=m;$('e').hidden=!m;if(campo)$(campo).focus()};
+const error=(m,campo)=>{$('e').textContent=m&&'No se envió todavía. '+m;$('e').hidden=!m;if(campo)$(campo).focus()};
 $('f').addEventListener('submit',async ev=>{
  ev.preventDefault();error('');
  const d={n:$('n').value.trim(),z:$('z').value.trim(),t:$('t').value.trim(),ok:$('ok').checked,e:+(document.querySelector('[name=e]:checked')||{}).value||0,web:$('web').value};
  if(d.n.length<2)return error('Escribí tu nombre.','n');
  if(d.z.length<2)return error('Escribí tu localidad.','z');
  if(!d.e)return error('Elegí cuántas estrellas le ponés.','e5');
- if(d.t.length<10)return error('Contanos un poquito más: al menos 10 letras.','t');
+ if(d.t.length<3)return error('Escribí tu opinión.','t');
  if(!d.ok)return error('Falta marcar la casilla.','ok');
  $('b').disabled=true;$('b').textContent='Enviando…';
  let m='No se pudo enviar. Fijate la conexión y probá de nuevo.';
