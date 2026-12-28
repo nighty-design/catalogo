@@ -183,7 +183,7 @@ ${cui.length ? `<section><h2>Cómo cuidarlo</h2>${cui.length > 1 ? `<ul>${cui.ma
 </div>
 </main>
 <section class="info" id="info"><div class="wrap">
-<div class="box"><h3>Envíos</h3><p>Hacemos envíos a todo el país por Correo Argentino o Andreani. Si lo necesitás para una fecha justa, te conviene retirarlo.</p></div>
+<div class="box"><h3>Envíos</h3><p>Hacemos envíos a todo el país por Correo Argentino o Andreani. Si lo necesitás para una fecha justa, te conviene retirarlo. <a href="${R}#envios">Calculá tu envío</a></p></div>
 <div class="box"><h3>Puntos de retiro</h3><p>Villa Luro (CABA), Floresta (CABA) y Ramos Mejía (Prov. de Buenos Aires).</p></div>
 <div class="box"><h3>Cómo comprar</h3><ol><li>Agregás el producto a tu pedido y lo mandás por WhatsApp.</li><li>Te confirmamos disponibilidad, fecha y forma de pago.</li><li>Lo retirás o te lo enviamos.</li></ol></div>
 </div></section>
@@ -196,6 +196,7 @@ ${pie}
 ${fotos.length > 1 ? '<button type="button" class="vb ant" id="vAnt" aria-label="Foto anterior">‹</button><button type="button" class="vb sig" id="vSig" aria-label="Foto siguiente">›</button>' : ''}
 </div>
 <script src="${R}products.js"></script>
+<script src="${R}envios.js"></script>
 <script src="${R}tienda.js"></script>
 <script type="speculationrules">{"prefetch":[{"where":{"selector_matches":".card h3 a"},"eagerness":"moderate"}]}</script>
 </body>

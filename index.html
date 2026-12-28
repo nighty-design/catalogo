@@ -52,7 +52,7 @@ button,a.btn{font:inherit;cursor:pointer}
 <header class="top"><div class="wrap">
 <img src="img/logo-chico.webp" width="39" height="50" alt="Logo Mateiko">
 <span class="name">mateiko.gh</span>
-<nav><a href="#grabados">Grabados</a><a href="#productos">Productos</a><a href="#info">Cómo comprar</a></nav>
+<nav><a href="#grabados">Grabados</a><a href="#productos">Productos</a><a href="#envios">Envíos</a><a href="#info">Cómo comprar</a></nav>
 <button class="cartbtn" id="openCart" aria-label="Ver mi pedido">Mi pedido <b id="count">0</b></button>
 </div></header>
 
@@ -101,6 +101,22 @@ button,a.btn{font:inherit;cursor:pointer}
 <div class="logo" role="img" aria-label="Mascota de Mateiko: un mate con gorra que sostiene el cartel de Mateiko"><img id="masc" src="img/mk-quieto.webp" width="480" height="518" fetchpriority="high" alt=""></div>
 </div>
 </section>
+<style>
+.ops{background:var(--cream);padding:22px 0 24px;border-top:4px solid var(--navy)}
+.ops .cab{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.ops h2{font-size:clamp(24px,3.4vw,34px);color:var(--red)}
+.ops .cab p{margin:4px 0 0;font-size:14px;line-height:1.35}
+.ops .pausa{flex:none;width:44px;height:44px;border-radius:50%;border:3px solid var(--navy);background:#fff;color:var(--navy);display:grid;place-items:center;padding:0}
+.ops .cinta{display:flex;overflow-x:auto;scrollbar-width:none;padding:4px 0 8px;cursor:grab}
+.ops .cinta::-webkit-scrollbar{display:none}
+.op{flex:none;width:min(290px,78vw);margin:0 0 0 16px;background:#fff;border:3px solid var(--navy);border-radius:18px;box-shadow:4px 4px 0 var(--navy);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.op{overflow-wrap:anywhere}
+.op blockquote{margin:0;font-size:16px;line-height:1.4;flex:1}
+.op figcaption{font-size:14px;line-height:1.3;color:#33437a}
+.op figcaption b{display:block;font-size:16px;color:var(--navy)}
+.op .ej{align-self:flex-start;background:var(--red);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px}
+</style>
+<section class="ops" id="ops" aria-label="Opiniones de compradores" hidden><div class="wrap cab"><div><h2>Opiniones destacadas</h2><p>Mostramos las de 4 y 5 estrellas de quienes compraron o recibieron algo nuestro.</p></div><button type="button" class="pausa" id="opPausa" aria-label="Pausar"></button></div><div class="cinta" id="opCinta" tabindex="0" role="group" aria-label="Opiniones, deslizá para ver más"></div></section>
 
 <style>
 [hidden]{display:none!important}
@@ -166,8 +182,50 @@ button,a.btn{font:inherit;cursor:pointer}
 .go:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--navy)}
 .chat2{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--wa);font-weight:800;font-size:17px;text-decoration:none;border:3px solid var(--wa);border-radius:14px;padding:10px;min-height:48px;background:#fff}
 @media(max-width:860px){.grab .wrap{grid-template-columns:1fr}}
+/* barras desplegables: Grabados y Envíos */
+.desp{position:relative}
+.desp>summary{list-style:none;cursor:pointer;max-width:1240px;margin:0 auto;padding:16px max(16px,4vw);min-height:84px;display:flex;align-items:center;gap:16px}
+.desp>summary::-webkit-details-marker{display:none}
+.desp>summary:focus-visible{outline-offset:-4px}
+.desp .dt{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}
+.desp .dt b{font-family:Shrikhand,Georgia,serif;font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.1}
+.desp .dt span{font-weight:500;font-size:16px;line-height:1.35}
+.flecha{flex:none;width:48px;height:48px;border-radius:50%;border:3px solid var(--navy);background:var(--or);color:var(--navy);display:grid;place-items:center;transition:transform .25s}
+.desp[open]>summary .flecha{transform:rotate(180deg)}
+.grab .dt b{color:var(--or2)}
+.grab .flecha{border-color:var(--cream)}
+.grab .desp .wrap{padding-block:clamp(16px,2vw,28px) clamp(20px,3vw,36px)}
+.cerrar1{position:relative;display:block;margin:0 auto 32px;background:transparent;color:var(--cream);border:2px solid var(--cream);border-radius:999px;padding:8px 20px;font-weight:700;min-height:44px}
+@keyframes baja{from{opacity:0;transform:translateY(-14px)}}
+.desp[open]>.wrap{animation:baja .3s ease}
+/* opciones del grabado que se abren con un + */
+.mas{border:3px solid var(--navy);border-radius:16px;background:#fff}
+.mas.ideas{display:block;padding:0;border:3px dashed var(--or);background:#fff8ea}
+.mas>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 12px;min-height:56px;font-weight:800;font-size:17px;line-height:1.2}
+.mas>summary::-webkit-details-marker{display:none}
+.mas>summary em{font-style:normal;font-weight:500;font-size:14px;color:#33437a;margin-left:auto;text-align:right}
+.mas>summary::after{content:"+";flex:none;width:36px;height:36px;border-radius:50%;background:var(--or);color:var(--navy);display:grid;place-items:center;font-size:24px;font-weight:800;line-height:1}
+.mas>summary:not(:has(em))::after{margin-left:auto}
+.mas[open]>summary::after{content:"−"}
+.mas .in{display:grid;gap:12px;padding:4px 12px 14px}
+/* cotizador */
+.env{background:var(--card);color:var(--navy);border-top:4px solid var(--or)}
+.env .dt b{color:var(--red)}
+.env .wrap{padding-block:4px 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 28px;align-items:start}
+.env form{display:grid;gap:14px;margin:0}
+.env label{font-weight:700;display:grid;gap:6px}
+.env select{font:inherit;font-weight:500;border:3px solid var(--navy);border-radius:12px;padding:10px;background:#fff;color:var(--navy);min-height:50px;width:100%}
+.env .nota{grid-column:1/-1;margin:0;font-size:14px;max-width:80ch}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.res div{background:#fff;border:3px solid var(--navy);border-radius:16px;padding:12px 14px;font-weight:700;line-height:1.3}
+.res div b{display:block;font-family:Shrikhand,Georgia,serif;font-weight:400;font-size:clamp(26px,4vw,34px);color:var(--red);line-height:1.15}
+.apx{display:inline-block;background:var(--navy);color:var(--cream);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800;margin-top:4px}
+.res p{grid-column:1/-1;margin:0;font-weight:500}
+.res a{color:var(--blue);font-weight:800}
+@media(max-width:760px){.env .wrap{grid-template-columns:1fr}}
 </style>
-<!--GRABADO--><section class="grab" id="grabados"><div class="wrap">
+<!--GRABADO--><section class="grab" id="grabados"><details class="desp" id="dGrab"><summary><span class="dt"><b>Grabados</b><span>Tu nombre, una frase o tu logo. Probá cómo queda · +$7.000</span></span><i class="flecha" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></i></summary>
+<div class="wrap">
 <div>
 <span class="kick">Nuevo · Grabado láser</span>
 <h2>Tu idea en un mate</h2>
@@ -187,19 +245,21 @@ button,a.btn{font:inherit;cursor:pointer}
 <div class="drag" id="gdrag">¡Arrastralo!</div>
 <img class="mascot" src="img/logo-chico.webp" alt="" loading="lazy">
 </div>
-<p class="hint" id="ghint">Arrastrá el texto, las palabras, el detalle y tus imágenes para ubicarlos donde quieras.</p>
+<p class="hint" id="ghint">Arrastrá el texto, las palabras, el detalle y tus imágenes para ubicarlos donde quieras. <button type="button" id="gcenter" style="border:0;background:none;color:var(--red);font-weight:800;text-decoration:underline;padding:4px;min-height:32px;font-size:13px">Volver al centro</button></p>
 <div class="ctrls">
 <div class="seg" id="gprod"><small>¿Dónde lo grabamos?</small><button data-v="mate" aria-pressed="true">Mate</button><button data-v="termo" aria-pressed="false">Termo</button><button data-v="vaso" aria-pressed="false">Vaso térmico</button></div>
 <div class="seg" id="gdir" hidden><small>Dirección del texto</small><button data-v="v" aria-pressed="true">Vertical</button><button data-v="h" aria-pressed="false">Horizontal (frase corta)</button></div>
 <div class="seg" id="gmode"><small>¿Dónde va el texto?</small><button data-v="top" aria-pressed="true">Texto arriba</button><button data-v="bot" aria-pressed="false">Texto abajo</button><button data-v="both" aria-pressed="false">Arriba y abajo</button></div>
 <label id="gt1w"><small>Texto de arriba</small><input type="text" id="gtxt" maxlength="40" value="Que tus mates sean eternos"></label>
 <label id="gt2w" hidden><small>Texto de abajo</small><input type="text" id="gtxt2" maxlength="40" value="Feliz cumple"></label>
-<div class="rng"><span>Tamaño de letra</span><input type="range" id="gts" min="50" max="200" value="100" aria-label="Tamaño de letra"><b id="gtsv" style="min-width:44px">100%</b></div>
-<p class="hint" style="margin:0;text-align:left">Tocá y arrastrá el texto, las palabras, el detalle o tus imágenes para moverlos donde quieras. <button type="button" id="gcenter" style="border:0;background:none;color:var(--red);font-weight:800;text-decoration:underline;padding:0;min-height:0;font-size:13px">Volver al centro</button></p>
-<div><small>Tipografía</small><div class="fonts" id="gfont"></div></div>
-<div class="seg" id="gicon"><small>Detalle</small><button data-v="corazon" aria-pressed="true">Corazón</button><button data-v="estrella" aria-pressed="false">Estrella</button><button data-v="pelota" aria-pressed="false">Pelota</button><button data-v="sol" aria-pressed="false">Sol</button><button data-v="" aria-pressed="false">Ninguno</button></div>
-<div class="ideas">
-<h3>Sumá más palabras</h3>
+<details class="mas" id="mLetra"><summary>Letra y tamaño<em id="vfont"></em></summary><div class="in">
+<div class="fonts" id="gfont" role="group" aria-label="Tipografía"></div>
+<div class="rng"><span>Tamaño</span><input type="range" id="gts" min="50" max="200" value="100" aria-label="Tamaño de letra"><b id="gtsv" style="min-width:44px">100%</b></div>
+</div></details>
+<details class="mas" id="mDet"><summary>Dibujito<em id="vicon"></em></summary><div class="in">
+<div class="seg" id="gicon" role="group" aria-label="Dibujito"><button data-v="corazon" aria-pressed="true">Corazón</button><button data-v="estrella" aria-pressed="false">Estrella</button><button data-v="pelota" aria-pressed="false">Pelota</button><button data-v="sol" aria-pressed="false">Sol</button><button data-v="" aria-pressed="false">Ninguno</button></div>
+</div></details>
+<details class="mas ideas" id="mPal"><summary>Sumá más palabras</summary><div class="in">
 <p>Nombres, fechas o frases cortas, hasta 6. Cada una se mueve sola y puede tener su propia letra.</p>
 <div class="addrow"><input type="text" id="gxnew" maxlength="24" placeholder="Ej: Papá, 2026, Te quiero" aria-label="Palabra o frase corta para agregar"><button type="button" class="up" id="gxadd" style="border:0">Agregar</button></div>
 <div class="words" id="gwords"></div>
@@ -211,9 +271,8 @@ button,a.btn{font:inherit;cursor:pointer}
 <label class="ck" id="gxfolw"><input type="checkbox" id="gxfol" checked>Seguir la curva del mate</label>
 <button type="button" class="del" id="gxdel">Quitar esta palabra</button>
 </div>
-</div>
-<div class="ideas">
-<h3>Agregá tus ideas</h3>
+</div></details>
+<details class="mas ideas" id="mImg"><summary>Agregá tus ideas</summary><div class="in">
 <p>Subí hasta 5 imágenes (logos, dibujos, escudos, siluetas). Funcionan mejor en blanco y negro, estilo vector. Arrastralas sobre el diseño para ubicarlas.</p>
 <label class="up">Subir imágenes<input type="file" id="gfile" accept="image/png,image/jpeg,image/webp,image/svg+xml" multiple></label>
 <div class="thumbs" id="gthumbs"></div>
@@ -224,12 +283,18 @@ button,a.btn{font:inherit;cursor:pointer}
 <label class="ck"><input type="checkbox" id="geng" checked>Ver como grabado (1 color)</label>
 <button class="del" id="gdel">Quitar esta imagen</button>
 </div>
-</div>
+</div></details>
 <div class="acts"><button class="go" id="gadd">Quiero este grabado · +$7.000</button><button class="go ghost" id="gplay">Volver a grabar</button></div>
-<a class="chat2" id="chatLab" href="https://wa.me/5491151125106?text=%C2%A1Hola%20Mateiko!%20Quiero%20consultar%20por%20un%20grabado%20personalizado">¡O charlalo directo con nosotros!</a>
 </div>
 </div>
-</div></section>
+</div><button type="button" class="cerrar1" id="cGrab">Cerrar grabados</button></details></section>
+
+<section class="env" id="envios"><details class="desp" id="dEnv"><summary><span class="dt"><b>Envíos</b><span>Calculá el precio APROX. hasta tu provincia</span></span><i class="flecha" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></i></summary>
+<div class="wrap">
+<form onsubmit="return false"><label>¿A qué provincia va?<select id="eprov" autocomplete="address-level1"></select></label><label>¿Qué te mandamos?<select id="eque"></select></label></form>
+<div class="res" id="eres" aria-live="polite"></div>
+<p class="nota" id="enota"></p>
+</div></details></section>
 
 <style>
 .taller{background:#fff;color:var(--navy);border-top:6px solid var(--or)}
@@ -348,7 +413,7 @@ button,a.btn{font:inherit;cursor:pointer}
 </style>
 <section class="info" id="info"><div class="wrap">
 <div class="box"><h3>Cómo comprar</h3><ol><li>Armás tu pedido acá y lo mandás por WhatsApp.</li><li>Te confirmamos disponibilidad, fecha y forma de pago.</li><li>Lo retirás o te lo enviamos.</li></ol></div>
-<div class="box"><h3>Envíos</h3><p>Hacemos envíos a todo el país por Correo Argentino o Andreani. Si lo necesitás para una fecha justa, te conviene retirarlo.</p></div>
+<div class="box"><h3>Envíos</h3><p>Hacemos envíos a todo el país por Correo Argentino o Andreani. Si lo necesitás para una fecha justa, te conviene retirarlo. <a href="#envios">Calculá tu envío</a></p></div>
 <div class="box"><h3>Puntos de retiro</h3><p>Villa Luro (CABA), Floresta (CABA) y Ramos Mejía (Prov. de Buenos Aires).</p></div>
 <div class="box"><h3>Seguinos</h3><p>Instagram: <a href="https://www.instagram.com/mateiko.gh/">@mateiko.gh</a><br>WhatsApp: <a href="https://wa.me/5491151125106">11 5112-5106</a></p></div>
 </div></section>
@@ -380,6 +445,9 @@ footer .disp{font-size:28px;color:var(--or2);display:block;margin-bottom:6px}
 .total span{font-family:Shrikhand,serif;font-size:28px;color:var(--red)}
 .send{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--wa);color:#fff;text-decoration:none;font-weight:800;border:3px solid var(--navy);border-radius:14px;padding:14px;min-height:52px;box-shadow:4px 4px 0 var(--navy)}
 .send[aria-disabled=true]{opacity:.5;pointer-events:none}
+.cenv{display:grid;gap:8px}
+.cenv p{margin:0;font-size:14px;line-height:1.4;background:#fff;border:2px dashed var(--navy);border-radius:10px;padding:10px}
+.cenv p b{color:var(--red)}
 .note{font-size:13px;margin:0;text-align:center}
 </style>
 <footer><span class="disp">mateiko.gh</span><nav aria-label="Páginas por categoría" style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:0 auto 12px;font-weight:700"><a href="mates/" style="color:inherit;padding:8px 0">Mates</a><a href="box/" style="color:inherit;padding:8px 0">Box de regalo</a><a href="termos/" style="color:inherit;padding:8px 0">Termos</a><a href="bombillas/" style="color:inherit;padding:8px 0">Bombillas</a><a href="canastas/" style="color:inherit;padding:8px 0">Canastas</a><a href="vasos/" style="color:inherit;padding:8px 0">Vasos y ferneteros</a><a href="yerberos/" style="color:inherit;padding:8px 0">Yerberos</a></nav>Todos los precios en pesos argentinos. Trabajamos por pedido: te confirmamos disponibilidad y fecha por WhatsApp. <a href="#taller" style="color:inherit;opacity:.45;font-size:12px">Taller</a></footer>
@@ -397,6 +465,7 @@ footer .disp{font-size:28px;color:var(--or2);display:block;margin-bottom:6px}
 <option>Retiro en Floresta (CABA)</option>
 <option>Retiro en Ramos Mejía</option>
 </select></label>
+<div class="cenv" id="cenv"><label>Provincia<select id="cprov" autocomplete="address-level1"></select></label><p id="cest" aria-live="polite" hidden></p></div>
 <label>Comentario (grabado, color, etc.)<textarea id="coment" rows="2" placeholder="Ej: color negro, grabar el nombre Juan"></textarea></label>
 <div class="falta" id="gfalta" hidden></div>
 <p id="gnote" hidden style="background:#fff3d6;border:2px dashed #ff8a1f;border-radius:12px;padding:10px;font-weight:700;font-size:14px;margin:0 0 10px"></p>
@@ -406,6 +475,8 @@ footer .disp{font-size:28px;color:var(--or2);display:block;margin-bottom:6px}
 </aside>
 
 <script src="products.js"></script>
+<script src="envios.js"></script>
+<script src="opiniones.js"></script>
 <script>
 {
 /*<tienda>*/
@@ -438,6 +509,13 @@ const save=()=>{try{localStorage.setItem('mk_cart3',JSON.stringify({cart,gx}))}c
 if(h&&h.snapshot)h.snapshot(()=>({cart,gx,sel}));
 const keyOf=id=>id+'|'+(sel[id]||[]).slice().sort().join(',');
 const unit=k=>{if(k.startsWith('G:'))return GPRICE;const [id,e]=k.split('|');const p=P.find(x=>x.id===id);return p?p.p+(e?e.split(','):[]).reduce((s,x)=>s+(EX.find(z=>z[0]===x)||[0,0,0])[2],0):0};
+/* envío aproximado por Correo Argentino: tarifas y pesos en envios.js */
+let prov='';try{prov=localStorage.getItem('mk_prov')||''}catch(e){}if(!ENVIOS.provincias[prov])prov='';
+const provs=()=>'<option value="">Elegí tu provincia</option>'+Object.keys(ENVIOS.provincias).map(x=>`<option${x===prov?' selected':''}>${x}</option>`).join('');
+const pesoPedido=()=>Math.round(Object.keys(cart).reduce((s,k)=>{if(k.startsWith('G:')||!(cart[k]>0))return s;const [id,e]=k.split('|'),p=P.find(x=>x.id===id);return p?s+cart[k]*((p.kg||ENVIOS.pesos[p.g[0]]||1)+(e?e.split(','):[]).reduce((a,x)=>a+(ENVIOS.pesosExtra[x]||0),0)):s},0)*100)/100;
+const cotiza=(pr,kg)=>{const z=ENVIOS.provincias[pr],t=ENVIOS.tarifas.find(t=>kg<=t[0]);if(!z||!(kg>0)||!t)return null;const [s,d]=t[z].map(n=>Math.ceil(n/100)*100);return {s,d}};
+function setProv(v){prov=v;try{localStorage.setItem('mk_prov',v)}catch(e){}['eprov','cprov'].forEach(i=>{if($(i))$(i).value=v});drawCart()}
+$('cprov').innerHTML=provs();$('cprov').addEventListener('change',e=>setProv(e.target.value));
 
 /*</tienda>*/
 {const rays=$('rays');let r='';for(let i=0;i<24;i++){const a=i*15*Math.PI/180,b=(i*15+7.5)*Math.PI/180;r+=`<polygon points="70,50 ${70+120*Math.cos(a)},${50+120*Math.sin(a)} ${70+120*Math.cos(b)},${50+120*Math.sin(b)}" fill="#ffa24a"/>`}if(rays)rays.innerHTML=r;}
@@ -575,7 +653,8 @@ $('gx90').onclick=()=>exSet(o=>{o.r+=90;if(o.r>180)o.r-=360});
 $('gxfol').addEventListener('change',e=>exSet(o=>o.fol=e.target.checked));
 $('gxfont').addEventListener('click',e=>{const b=e.target.closest('button');if(b)exSet(o=>o.f=b.dataset.v)});
 $('gxdel').onclick=()=>{if(G.xs<0)return;G.ex.splice(G.xs,1);G.xs=-1;words();scene(true)};
-function seg(id,key,after){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;G[key]=b.dataset.v;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));after&&after();words();scene()})}
+const valores=()=>{$('vfont').textContent=fdef(G.font)[1];$('vicon').textContent=$('gicon').querySelector('[aria-pressed=true]').textContent};
+function seg(id,key,after){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;G[key]=b.dataset.v;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));after&&after();valores();words();scene()})}
 seg('gprod','prod',resetPos);seg('gfont','font');seg('gicon','icon');seg('gdir','dir',resetPos);seg('gmode','mode',()=>{G.ic=defIcon(G.prod,G.mode)});
 let tmr;['gtxt','gtxt2'].forEach(id=>$(id).addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(scene,350)}));
 $('gts').addEventListener('input',e=>{G.ts=+e.target.value/100;$('gtsv').textContent=e.target.value+'%';scene(true)});
@@ -605,8 +684,8 @@ $('gdel').onclick=()=>{if(G.sel<0)return;G.imgs.splice(G.sel,1);G.sel=G.imgs.len
 const posOf=k=>{if(k.startsWith('img:')){const m=G.imgs[+k.slice(4)];return [m.x,m.y]}if(k.startsWith('ex:')){const o=G.ex[+k.slice(3)];return [o.x,o.y]}if(k==='icon')return G.ic;const o=G.T[k];if(G.prod==='mate')return [200+o.r*Math.cos(o.a*RAD),200+o.r*Math.sin(o.a*RAD)];return [o.x,o.y]};
 {let drag=null;const pt=e=>{const p=eng.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(eng.getScreenCTM().inverse())};
  eng.addEventListener('pointerdown',e=>{cancelAnimationFrame(anim);demoStop();demoNext(4000);const g=e.target.closest('[data-dk]');if(!g){if(G.sel>=0||G.xs>=0){G.sel=G.xs=-1;thumbs();words()}scene(true);return}
-  const k=g.dataset.dk;if(k.startsWith('img:')){const i=+k.slice(4);if(i!==G.sel){G.sel=i;thumbs()}}
-  const xi=k.startsWith('ex:')?+k.slice(3):-1;if(xi!==G.xs){G.xs=xi;words()}if(xi>=0&&G.sel>=0){G.sel=-1;thumbs()}
+  const k=g.dataset.dk;if(k.startsWith('img:')){const i=+k.slice(4);$('mImg').open=true;if(i!==G.sel){G.sel=i;thumbs()}}
+  const xi=k.startsWith('ex:')?+k.slice(3):-1;if(xi>=0)$('mPal').open=true;if(xi!==G.xs){G.xs=xi;words()}if(xi>=0&&G.sel>=0){G.sel=-1;thumbs()}
   const p=pt(e),[x,y]=posOf(k);drag={k,dx:x-p.x,dy:y-p.y};eng.setPointerCapture(e.pointerId);e.preventDefault();scene(true)});
  eng.addEventListener('pointermove',e=>{if(!drag)return;if(!moved){moved=true;$('gdrag').classList.add('off')}const p=pt(e);const x=Math.max(0,Math.min(400,p.x+drag.dx)),y=Math.max(0,Math.min(400,p.y+drag.dy));const k=drag.k;
   if(k.startsWith('img:')){const m=G.imgs[+k.slice(4)];m.x=x;m.y=y}else if(k.startsWith('ex:')){const o=G.ex[+k.slice(3)];o.x=x;o.y=y}else if(k==='icon')G.ic=[x,y];
@@ -625,10 +704,10 @@ const GIMG={};const MODEN={top:'texto arriba',bot:'texto abajo',both:'texto arri
 $('gadd').onclick=()=>{scene(true);const d=curD();const t1=d.T.top?d.T.top.t:'',t2=d.T.bot?d.T.bot.t:'';const xt=exTxt(d.e);if(!t1&&!t2&&!xt&&!G.imgs.length){$('gtxt').focus();return}
  const desc=[t1?(G.mode==='both'?'arriba ':'')+`"${t1}"`:'',t2?(G.mode==='both'?'abajo ':'')+`"${t2}"`:'',xt?`palabras sueltas: ${xt}`:''].filter(Boolean).join(' / ')||'solo imágenes';
  const k='G:'+Date.now();gx[k]={txt:t1||t2||xt,desc,prod:G.prod,font:d.f,icon:G.icon,dir:d.dir,n:G.imgs.length,code:designCode()};GIMG[k]=G.imgs.map(m=>m.src);cart[k]=1;save();open(true)};
-function chatLinks(){const t1=$('gtxt').value.trim();const t=`¡Hola Mateiko! Quiero consultar por un grabado personalizado en ${GN[G.prod]}.`+(t1?` La idea es: "${t1}".`:'')+(G.ex.some(o=>o.t)?` Con estas palabras: ${G.ex.filter(o=>o.t).map(o=>'"'+o.t+'"').join(', ')}.`:'');const u='https://wa.me/'+WA+'?text='+encodeURIComponent(t);$('chatLab').href=u;$('chatTop').href=u}
-$('chatLab').addEventListener('pointerdown',chatLinks);$('chatTop').addEventListener('pointerdown',chatLinks);$('chatLab').addEventListener('focus',chatLinks);
+function chatLinks(){const t1=$('gtxt').value.trim();const t=`¡Hola Mateiko! Quiero consultar por un grabado personalizado en ${GN[G.prod]}.`+(t1?` La idea es: "${t1}".`:'')+(G.ex.some(o=>o.t)?` Con estas palabras: ${G.ex.filter(o=>o.t).map(o=>'"'+o.t+'"').join(', ')}.`:'');$('chatTop').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
+$('chatTop').addEventListener('pointerdown',chatLinks);$('chatTop').addEventListener('focus',chatLinks);
 {const msgs=['¡Nombres!','¡Frases!','¡Tu logo!','¡Escudos!','¡Dibujos!','¡Lo que quieras!'];let i=0;setInterval(()=>{const b=$('bubble');b.style.opacity=0;setTimeout(()=>{i=(i+1)%msgs.length;b.textContent=msgs[i];b.style.opacity=1},300)},2200)}
-resetPos();thumbs();scene();
+resetPos();thumbs();valores();scene(true);
 /* Las 28 letras del probador se bajan recién cuando la persona se acerca al probador, después de cargar la página */
 const LETRAS='https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Dancing+Script:wght@700&family=Rye&family=Montserrat:wght@800&family=Pacifico&family=Lobster&family=Great+Vibes&family=Bebas+Neue&family=Abril+Fatface&family=Permanent+Marker&family=Amatic+SC:wght@700&family=Alfa+Slab+One&family=Satisfy&family=Righteous&family=Oswald:wght@600&family=Caveat:wght@700&family=Anton&family=Bangers&family=Cinzel:wght@700&family=Alex+Brush&family=Allura&family=Sacramento&family=Parisienne&family=Yellowtail&family=Special+Elite&family=Archivo+Black&family=Bungee&family=Fredoka:wght@600&display=swap';
 const cargada=new Promise(r=>document.readyState==='complete'?r():addEventListener('load',()=>r(),{once:true}));
@@ -675,6 +754,47 @@ $('tpdf').onclick=async()=>{if(!T.d)return;$('tst').textContent='Preparando PDF�
 function route(){const on=location.hash==='#taller';$('taller').hidden=!on;if(on)$('taller').scrollIntoView()}
 addEventListener('hashchange',route);route();
 
+/* ---------- Desplegables: Grabados y Envíos ---------- */
+const DESP={grabados:'dGrab',envios:'dEnv'};
+const abrir=x=>{if(!DESP[x])return false;$(DESP[x]).open=true;return true};
+$('dGrab').addEventListener('toggle',()=>{if($('dGrab').open)scene();else demoStop()});
+$('cGrab').onclick=()=>{$('dGrab').open=false;$('grabados').scrollIntoView();$('dGrab').querySelector('summary').focus({preventScroll:true})};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)abrir(a.getAttribute('href').slice(1))});
+
+/* ---------- Opiniones: se deslizan solas, se frenan al tocarlas y se pueden mover con el dedo ---------- */
+if($('ops')){
+ // en la vista previa, si todavía no hay opiniones, se ven tarjetas de ejemplo; en la web publicada nunca
+ const ej=/^(deploy-preview-|127\.|localhost)/.test(location.hostname);
+ // llegan de /opinar/; se recuerda la última lista para mostrarla al instante en la próxima visita
+ const armar=nuevas=>{const L=[...nuevas,...OPINIONES];if(L.length)mostrar(L,false);else if(ej)mostrar(Array.from({length:4},()=>({t:'Acá va la opinión de un comprador, tal cual la escribió.',n:'Nombre',z:'Localidad'})),true)};
+ let vistas=null;try{vistas=JSON.parse(localStorage.getItem('mk_op'))}catch(e){}
+ if(Array.isArray(vistas)&&vistas.length)armar(vistas);else vistas=null;
+ fetch('/api/opiniones').then(r=>r.ok?r.json():[]).catch(()=>[]).then(l=>{if(!Array.isArray(l))l=[];if(!vistas)armar(l);if(l.length)try{localStorage.setItem('mk_op',JSON.stringify(l))}catch(e){}else try{localStorage.removeItem('mk_op')}catch(e){}});
+ function mostrar(L,ej){
+  const C=$('opCinta'),B=$('opPausa'),una=(o,copia)=>`<figure class="op"${copia?' aria-hidden="true"':''}>${ej?'<span class="ej">EJEMPLO</span>':''}<blockquote>“${esc(o.t)}”</blockquote><figcaption><b>${esc(o.n)}${o.z?', '+esc(o.z):''}</b></figcaption></figure>`;
+  $('ops').hidden=false;C.innerHTML=L.map(o=>una(o)).join('');
+  const an=C.children[0].offsetWidth+16,vueltas=Math.ceil(Math.max(innerWidth,1920)/(an*L.length))+1;
+  for(let i=1;i<vueltas;i++)C.insertAdjacentHTML('beforeend',L.map(o=>una(o,1)).join(''));
+  const largo=()=>(C.children[0].offsetWidth+16)*L.length;
+  let anda=!matchMedia('(prefers-reduced-motion:reduce)').matches,ver=false,espera=0,encima=false,x=0,t0=0;
+  const boton=()=>{B.innerHTML=anda?'<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>':'<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>';B.setAttribute('aria-label',anda?'Pausar las opiniones':'Mover las opiniones')};
+  const paso=t=>{if(!ver)return;const dt=Math.min(50,t-t0);t0=t;if(anda&&!encima&&t>espera){if(Math.abs(C.scrollLeft-x)>2)x=C.scrollLeft;x+=dt*.035;if(x>=largo())x-=largo();C.scrollLeft=x}requestAnimationFrame(paso)};
+  new IntersectionObserver(es=>{const v=es[es.length-1].isIntersecting;if(v&&!ver){ver=true;t0=performance.now();requestAnimationFrame(paso)}else if(!v)ver=false}).observe(C);
+  const frena=()=>{espera=performance.now()+3000};['touchstart','touchmove','wheel','keydown'].forEach(n=>C.addEventListener(n,frena,{passive:true}));
+  C.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')encima=true});C.addEventListener('pointerleave',()=>{encima=false});
+  B.onclick=()=>{anda=!anda;espera=0;boton()};boton();
+ }
+}
+
+/* ---------- Cotizador de envíos ---------- */
+let que=null; // null: todavía no eligió, se usa el pedido si hay algo cargado
+function calcular(){const kg=pesoPedido(),usa=que===null||(que==='pedido'&&!kg)?(kg?'pedido':'0'):que;
+ $('eque').innerHTML=(kg?'<option value="pedido">Lo que tengo en mi pedido</option>':'')+ENVIOS.ejemplos.map(([t],i)=>`<option value="${i}">${t}</option>`).join('');$('eque').value=usa;
+ const k=usa==='pedido'?kg:ENVIOS.ejemplos[+usa][1],c=cotiza(prov,k),cerca=prov==='CABA'||prov==='Buenos Aires';
+ $('eres').innerHTML=!prov?'<p>Elegí tu provincia y te mostramos cuánto sale, a sucursal o a tu casa.</p>':c?`<div>A sucursal de Correo<b>${money(c.s)}</b><span class="apx">APROX.</span></div><div>A tu domicilio<b>${money(c.d)}</b><span class="apx">APROX.</span></div><p>Llega en ${ENVIOS.plazo} desde que lo despachamos.${cerca?' También podés retirarlo en Villa Luro, Floresta o Ramos Mejía.':''}</p>`:`<p>Es un pedido grande. <a href="https://wa.me/${WA}?text=${encodeURIComponent('¡Hola Mateiko! Quiero cotizar un envío a '+prov+'.')}">Pedinos la cotización por WhatsApp</a>.</p>`}
+$('eprov').innerHTML=provs();$('eprov').addEventListener('change',e=>setProv(e.target.value));$('eque').addEventListener('change',e=>{que=e.target.value;calcular()});
+$('enota').textContent=`Precios aproximados, según las tarifas de Correo Argentino de ${ENVIOS.vigencia}. Dependen del peso y del tamaño de la caja: te confirmamos el valor final por WhatsApp.`;
+
 /* ---------- Catálogo ---------- */
 $('cats').innerHTML=CATS.map(([k,l])=>`<button data-c="${k}" aria-pressed="${k===cat}">${l}</button>`).join('');
 $('subs').innerHTML=SUBC.map(([k,l])=>`<button data-s="${k}" aria-pressed="${k===sub}">${l}</button>`).join('');
@@ -717,11 +837,15 @@ function drawCart(){
  $('count').textContent=n;$('total').textContent=money(t);$('fabTotal').textContent=money(t)+' ('+n+')';
  $('fab').classList.toggle('on',n>0&&!$('sheet').classList.contains('on'));
  const nom=$('nombre').value.trim(),com=$('coment').value.trim();
- const msg=`¡Hola Mateiko! Quiero hacer este pedido:\n${lines.join('\n')}\n\nTotal: ${money(t)}\nEntrega: ${$('entrega').value}`+(gimgN?`\n(Ahora les mando ${gimgN} imagen${gimgN>1?'es':''} para el grabado)`:'')+(nom?`\nNombre: ${nom}`:'')+(com?`\nComentario: ${com}`:'');
+ const env=/^Envío/.test($('entrega').value),kg=pesoPedido(),co=env?cotiza(prov,kg):null;
+ $('cenv').hidden=!env;$('cest').hidden=!prov||!n;
+ $('cest').innerHTML=co?`<b>Envío APROX.</b> a ${prov}: <b>${money(co.s)}</b> a sucursal o <b>${money(co.d)}</b> a domicilio. Va aparte del total y te lo confirmamos por WhatsApp.`:kg?'Es un pedido grande: te cotizamos el envío por WhatsApp.':'Agregá el producto que querés grabar y te mostramos cuánto sale el envío.';
+ const msg=`¡Hola Mateiko! Quiero hacer este pedido:\n${lines.join('\n')}\n\nTotal: ${money(t)}\nEntrega: ${$('entrega').value}${env&&prov?' a '+prov:''}`+(co?`\nEnvío APROX. que vi en la web: ${money(co.s)} a sucursal / ${money(co.d)} a domicilio`:'')+(gimgN?`\n(Ahora les mando ${gimgN} imagen${gimgN>1?'es':''} para el grabado)`:'')+(nom?`\nNombre: ${nom}`:'')+(com?`\nComentario: ${com}`:'');
  $('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
  $('send').setAttribute('aria-disabled',n?'false':'true');
  {const has=g=>ks.some(k=>{if(k.startsWith('G:'))return false;const p=P.find(x=>x.id===k.split('|')[0]);return p&&g.some(x=>p.g.includes(x))});const need={mate:['mates','box'],termo:['ter'],vaso:['vas','tmc']},go={mate:'mates',termo:'ter',vaso:'vas'};const m=[...new Set(ks.filter(k=>k.startsWith('G:')&&gx[k]).map(k=>gx[k].prod))].find(x=>!has(need[x]));$('gfalta').hidden=!m;if(m)$('gfalta').innerHTML=`Los $7.000 son por el grabado. ¿Ya elegiste el ${GN[m]}?<button type="button" data-falta="${go[m]}">Elegir ${GN[m]}</button>`}
  const gn=$('gnote');if(gn){gn.hidden=!gimgN;gn.textContent=`📎 Después de enviar el mensaje, adjuntá en el mismo chat tus ${gimgN} imagen${gimgN>1?'es':''} en el orden en que las subiste (1, 2, 3…).`}
+ if($('envios'))calcular();
 }
 function upd(k,a){cart[k]=Math.max(0,(cart[k]||0)+(a==='+'?1:-1));if(!cart[k]){delete cart[k];if(k.startsWith('G:'))delete gx[k]}save();if(!k.startsWith('G:')){const id=k.split('|')[0];const s=$('c_'+id);if(s)s.innerHTML=ctrl(id)}drawCart()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)upd(b.dataset.k,b.dataset.a)});
@@ -737,16 +861,17 @@ addEventListener('claude:export',e=>e.detail.setRows('#grid',P.map(p=>({Producto
 draw();
 /* Enlaces directos: #box, #ter, #mates… abren la categoría; #p-imp3 lleva a un producto */
 document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))resto()});
-function hashGo(){const x=location.hash.slice(1);if(x)resto();if(CATS.some(c=>c[0]===x))setCat(x,true);else if(/^p-/.test(x)){const c=document.getElementById(x);if(c)c.scrollIntoView()}}
+function hashGo(){const x=location.hash.slice(1);if(x)resto();if(abrir(x)){$(x).scrollIntoView();return}if(CATS.some(c=>c[0]===x))setCat(x,true);else if(/^p-/.test(x)){const c=document.getElementById(x);if(c)c.scrollIntoView()}}
 addEventListener('hashchange',hashGo);
 /* Al volver desde un producto, el catálogo queda como estaba: categoría, búsqueda, filtros y altura */
 const LUGAR='mk_lugar:'+location.pathname;
-addEventListener('pagehide',()=>{try{sessionStorage.setItem(LUGAR,JSON.stringify({cat,sub,q:$('q').value,ord,maxP,y:scrollY}))}catch(e){}});
+addEventListener('pagehide',()=>{try{sessionStorage.setItem(LUGAR,JSON.stringify({cat,sub,q:$('q').value,ord,maxP,y:scrollY,ab:Object.values(DESP).filter(d=>$(d).open)}))}catch(e){}});
 let lugar=null;try{const n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='back_forward')lugar=JSON.parse(sessionStorage.getItem(LUGAR))}catch(e){}
 if(lugar&&CATS.some(c=>c[0]===lugar.cat)){
  if(lugar.cat!==cat)setCat(lugar.cat,false);
  if(lugar.sub!==sub){const b=document.querySelector(`#subs [data-s="${lugar.sub}"]`);if(b)b.click()}
  $('q').value=lugar.q||'';q=$('q').value.trim();ord=lugar.ord;$('ord').value=ord;maxP=lugar.maxP;$('precio').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.m===maxP));
+ (lugar.ab||[]).forEach(d=>$(d).open=true);
  draw();resto();scrollTo({top:lugar.y,behavior:'instant'});
 }else hashGo();
 }

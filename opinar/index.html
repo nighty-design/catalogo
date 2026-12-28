@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dejá tu opinión · Mateiko</title>
+<meta name="description" content="Contanos cómo te fue con tu compra. Tarda menos de un minuto.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="¿Cómo te fue con tu compra? · Mateiko">
+<meta property="og:description" content="Dejanos tu opinión. Tarda menos de un minuto.">
+<meta property="og:image" content="https://mateikogh.netlify.app/img/compartir.jpg">
+<link rel="icon" type="image/png" href="../img/icono.png">
+<meta name="theme-color" content="#14275c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--or:#f2761d;--navy:#14275c;--cream:#fff3dc;--red:#e5412b;--blue:#1f5fbf}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--or) repeating-conic-gradient(from 0deg at 50% 120px,rgba(255,255,255,.16) 0 7.5deg,transparent 7.5deg 15deg);color:var(--navy);font:17px/1.45 Rubik,system-ui,sans-serif;padding:20px 16px 40px}
+main{max-width:520px;margin:0 auto}
+.logo{display:block;width:84px;height:auto;margin:0 auto 10px}
+.caja{background:var(--cream);border:4px solid var(--navy);border-radius:24px;box-shadow:7px 7px 0 var(--navy);padding:22px 20px}
+h1{font-family:Shrikhand,Georgia,serif;font-weight:400;font-size:clamp(30px,8vw,40px);line-height:1.08;color:var(--red);margin:0 0 6px}
+p{margin:0 0 16px}
+form{display:grid;gap:16px}
+label{font-weight:700;display:grid;gap:6px}
+input[type=text],textarea{font:inherit;font-weight:400;border:3px solid var(--navy);border-radius:12px;padding:11px 14px;background:#fff;color:var(--navy);width:100%;min-height:50px}
+textarea{min-height:120px;resize:vertical}
+.cuenta{font-size:14px;font-weight:500;text-align:right;margin:-10px 0 0}
+.ck{grid-template-columns:26px 1fr;gap:10px;font-weight:500;font-size:15px;line-height:1.35;align-items:start;min-height:44px}
+.ck input{width:26px;height:26px;margin:0;accent-color:var(--or)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-weight:700;padding:0;margin-bottom:4px}
+.est{display:flex;gap:2px;position:relative}
+.est input{position:absolute;opacity:0;width:1px;height:1px}
+.est label{display:grid;place-items:center;width:52px;height:52px;font-size:42px;line-height:1;cursor:pointer;color:var(--or);border-radius:10px}
+.est i{font-style:normal}
+.est:has(:checked) :checked~label,.est:not(:has(:checked)) label{color:#d9c49c}
+.est :checked+label{color:var(--or)!important}
+.est :focus-visible+label{outline:3px solid var(--blue)}
+.so{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.trampa{position:absolute;left:-9999px}
+button,.btn{font:inherit;font-weight:800;background:var(--or);color:var(--navy);border:3px solid var(--navy);border-radius:14px;min-height:54px;padding:12px 18px;box-shadow:4px 4px 0 var(--navy);cursor:pointer;text-align:center;text-decoration:none;display:block;width:100%}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.error{color:#b3261e;font-weight:700;margin:0}
+.op{margin:0 0 18px;background:#fff;border:3px solid var(--navy);border-radius:18px;box-shadow:4px 4px 0 var(--navy);padding:14px 16px;overflow-wrap:anywhere}
+.op blockquote{margin:0 0 8px}
+.op code{display:block;margin-top:8px;font-size:16px;background:var(--cream);padding:6px 10px;border-radius:8px;user-select:all}
+</style>
+</head>
+<body>
+<main>
+<a href="../" aria-label="Ir a la web de Mateiko"><img class="logo" src="../img/logo-chico.webp" alt="Mateiko"></a>
+<div class="caja" id="pForm">
+<h1>¿Cómo te fue con tu compra?</h1>
+<p>Las opiniones de 4 y 5 estrellas aparecen en nuestra web con tu nombre y tu localidad. Las demás nos llegan en privado, para resolverlo y mejorar.</p>
+<form id="f" novalidate>
+<label>Tu nombre<input type="text" id="n" maxlength="30" autocomplete="given-name" placeholder="Ej: Sofía"></label>
+<label>Tu localidad<input type="text" id="z" maxlength="40" autocomplete="address-level2" placeholder="Ej: Ramos Mejía"></label>
+<fieldset><legend>¿Cuántas estrellas le ponés?</legend><div class="est"><input type="radio" name="e" id="e1" value="1"><label for="e1"><span class="so">1 estrella</span><i aria-hidden="true">★</i></label><input type="radio" name="e" id="e2" value="2"><label for="e2"><span class="so">2 estrellas</span><i aria-hidden="true">★</i></label><input type="radio" name="e" id="e3" value="3"><label for="e3"><span class="so">3 estrellas</span><i aria-hidden="true">★</i></label><input type="radio" name="e" id="e4" value="4"><label for="e4"><span class="so">4 estrellas</span><i aria-hidden="true">★</i></label><input type="radio" name="e" id="e5" value="5"><label for="e5"><span class="so">5 estrellas</span><i aria-hidden="true">★</i></label></div></fieldset>
+<label>Tu opinión<textarea id="t" maxlength="280" placeholder="¿Qué compraste? ¿Qué te pareció?"></textarea></label>
+<p class="cuenta" id="c">0 de 280</p>
+<div class="trampa" aria-hidden="true"><label>No completar<input type="text" id="web" tabindex="-1" autocomplete="off"></label></div>
+<label class="ck"><input type="checkbox" id="ok"><span>Compré o me regalaron algo de Mateiko, y acepto que mi opinión se pueda publicar con mi nombre y localidad.</span></label>
+<p class="error" id="e" role="alert" hidden></p>
+<button id="b">Enviar mi opinión</button>
+</form>
+</div>
+<div class="caja" id="pListo" tabindex="-1" hidden>
+<h1>¡Gracias!</h1>
+<p>Tu opinión aparece en la web en más o menos un minuto. Así se va a ver:</p>
+<figure class="op"><blockquote id="vt"></blockquote><figcaption><b id="vn"></b></figcaption></figure>
+<a class="btn" href="../">Ver la web</a>
+</div>
+<div class="caja" id="pPriv" tabindex="-1" hidden>
+<h1>Gracias por contarnos</h1>
+<p>Tu opinión nos llegó en privado. Si algo salió mal, escribinos y lo vemos.</p>
+<a class="btn" id="wa" href="https://wa.me/5491151125106">Escribirnos por WhatsApp</a>
+</div>
+<div class="caja" id="pCod" hidden>
+<h1>Opiniones publicadas</h1>
+<p>Para sacar una, copiá su código y pegalo en <b>netlify/comun/ocultas.mjs</b>, en GitHub.</p>
+<div id="lista"></div>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$('t').addEventListener('input',()=>$('c').textContent=$('t').value.length+' de 280');
+const error=(m,campo)=>{$('e').textContent=m;$('e').hidden=!m;if(campo)$(campo).focus()};
+$('f').addEventListener('submit',async ev=>{
+ ev.preventDefault();error('');
+ const d={n:$('n').value.trim(),z:$('z').value.trim(),t:$('t').value.trim(),ok:$('ok').checked,e:+(document.querySelector('[name=e]:checked')||{}).value||0,web:$('web').value};
+ if(d.n.length<2)return error('Escribí tu nombre.','n');
+ if(d.z.length<2)return error('Escribí tu localidad.','z');
+ if(!d.e)return error('Elegí cuántas estrellas le ponés.','e5');
+ if(d.t.length<10)return error('Contanos un poquito más: al menos 10 letras.','t');
+ if(!d.ok)return error('Falta marcar la casilla.','ok');
+ $('b').disabled=true;$('b').textContent='Enviando…';
+ let m='No se pudo enviar. Fijate la conexión y probá de nuevo.';
+ try{const r=await fetch('/api/opinar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+  if(r.ok&&d.e<4){$('wa').href='https://wa.me/5491151125106?text='+encodeURIComponent('¡Hola Mateiko! Soy '+d.n+', de '+d.z+'. Les cuento sobre mi compra: '+d.t);$('pForm').hidden=true;$('pPriv').hidden=false;$('pPriv').focus();scrollTo(0,0);return}
+  if(r.ok){$('vt').textContent='“'+d.t+'”';$('vn').textContent=d.n+', '+d.z;$('pForm').hidden=true;$('pListo').hidden=false;$('pListo').focus();scrollTo(0,0);return}
+  if(r.status===429)m='Llegaron muchas opiniones juntas. Esperá un minuto y probá de nuevo.';else m=(await r.json()).error||m}catch(x){}
+ $('b').disabled=false;$('b').textContent='Enviar mi opinión';error(m);
+});
+if(location.search==='?codigos'){$('pForm').hidden=true;$('pCod').hidden=false;
+ fetch('/api/opiniones').then(r=>r.json()).then(l=>{if(!l.length){$('lista').textContent='Todavía no hay opiniones.';return}
+  for(const o of l){const f=document.createElement('figure'),q=document.createElement('blockquote'),b=document.createElement('b'),c=document.createElement('code');f.className='op';q.textContent=o.t;b.textContent=o.n+', '+o.z;c.textContent=o.id;f.append(q,b,c);$('lista').append(f)}}).catch(()=>$('lista').textContent='No se pudieron cargar.')}
+</script>
+</body>
+</html>
