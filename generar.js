@@ -46,7 +46,7 @@ for (const [ruta, cat, h1, texto] of PAGS) {
   s = cambiar(s, /<h2 id="catTitle">[^<]*<\/h2>/, `<h1 id="catTitle">${esc(h1)}</h1>`);
   s = cambiar(s, /<p class="sub" id="catSub">[^<]*<\/p>/, `<p class="sub" id="catSub">${esc(texto)}</p>`);
   s = cambiar(s, '<div class="grid" id="grid"></div>', '<div class="grid" id="grid">' + lista.map(p => ficha.tarjeta(p, '../')).join('') + '</div>');
-  s = s.replace(/(src|srcset|href)="(img\/|products\.js|(?:mates|box|termos|bombillas|canastas|vasos|yerberos)\/")/g, '$1="../$2');
+  s = s.replace(/(src|srcset|href)="(img\/|products\.js|envios\.js|(?:mates|box|termos|bombillas|canastas|vasos|yerberos)\/")/g, '$1="../$2');
   s = cambiar(s, '<img src="../img/logo-chico.webp" width="39"', '<a href="../" aria-label="Ir al inicio"><img src="../img/logo-chico.webp" width="39"');
   s = cambiar(s, 'alt="Logo Mateiko">', 'alt="Logo Mateiko"></a>');
   fs.mkdirSync(ruta, { recursive: true });
@@ -56,7 +56,7 @@ for (const [ruta, cat, h1, texto] of PAGS) {
 // ---------- Una página por producto ----------
 // La cabecera, el pie, los estilos y el pedido salen de index.html, así se editan en un solo lugar
 const entre = (a, b) => { const i = html.indexOf(a), j = html.indexOf(b, i); if (i < 0 || j < 0) throw new Error('No encontré en index.html: ' + a); return html.slice(i, j + b.length); };
-const raiz = s => s.replace(/(src|href)="(?!https?:|#|\/)/g, '$1="../../').replace(/href="#(grabados|productos|taller)"/g, 'href="../../#$1"');
+const raiz = s => s.replace(/(src|href)="(?!https?:|#|\/)/g, '$1="../../').replace(/href="#(grabados|productos|taller|envios)"/g, 'href="../../#$1"');
 const estilos = [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m => m[1]).filter(c => !/^\s*(\.taller|\.cats|\[hidden\])/.test(c));
 fs.writeFileSync('tienda.css', '/* Generado por generar.js: no editar */\n[hidden]{display:none!important}\n' + estilos.join('\n'));
 const partes = [...html.matchAll(/\/\*<tienda>\*\/([\s\S]*?)\/\*<\/tienda>\*\//g)].map(m => m[1]);
