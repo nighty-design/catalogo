@@ -4,4 +4,5 @@
    2. Pegalo acá adentro, entre comillas y con una coma al final:  'abc123',
    Al guardar, Netlify publica el cambio y la opinión deja de verse. */
 export default [
+  'my7ts3bt9wra',
 ];
