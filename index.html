@@ -203,6 +203,7 @@ button,a.btn{font:inherit;cursor:pointer}
 .res{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .res div{background:#fff;border:3px solid var(--navy);border-radius:16px;padding:12px 14px;font-weight:700;line-height:1.3}
 .res div b{display:block;font-family:Shrikhand,Georgia,serif;font-weight:400;font-size:clamp(26px,4vw,34px);color:var(--red);line-height:1.15}
+.apx{display:inline-block;background:var(--navy);color:var(--cream);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800;margin-top:4px}
 .res p{grid-column:1/-1;margin:0;font-weight:500}
 .res a{color:var(--blue);font-weight:800}
 @media(max-width:760px){.env .wrap{grid-template-columns:1fr}}
@@ -272,7 +273,7 @@ button,a.btn{font:inherit;cursor:pointer}
 </div>
 </div><button type="button" class="cerrar1" id="cGrab">Cerrar grabados</button></details></section>
 
-<section class="env" id="envios"><details class="desp" id="dEnv"><summary><span class="dt"><b>Envíos</b><span>Calculá cuánto sale hasta tu provincia</span></span><i class="flecha" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></i></summary>
+<section class="env" id="envios"><details class="desp" id="dEnv"><summary><span class="dt"><b>Envíos</b><span>Calculá el precio APROX. hasta tu provincia</span></span><i class="flecha" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></i></summary>
 <div class="wrap">
 <form onsubmit="return false"><label>¿A qué provincia va?<select id="eprov" autocomplete="address-level1"></select></label><label>¿Qué te mandamos?<select id="eque"></select></label></form>
 <div class="res" id="eres" aria-live="polite"></div>
@@ -748,7 +749,7 @@ let que=null; // null: todavía no eligió, se usa el pedido si hay algo cargado
 function calcular(){const kg=pesoPedido(),usa=que===null||(que==='pedido'&&!kg)?(kg?'pedido':'0'):que;
  $('eque').innerHTML=(kg?'<option value="pedido">Lo que tengo en mi pedido</option>':'')+ENVIOS.ejemplos.map(([t],i)=>`<option value="${i}">${t}</option>`).join('');$('eque').value=usa;
  const k=usa==='pedido'?kg:ENVIOS.ejemplos[+usa][1],c=cotiza(prov,k),cerca=prov==='CABA'||prov==='Buenos Aires';
- $('eres').innerHTML=!prov?'<p>Elegí tu provincia y te mostramos cuánto sale, a sucursal o a tu casa.</p>':c?`<div>A sucursal de Correo<b>${money(c.s)}</b></div><div>A tu domicilio<b>${money(c.d)}</b></div><p>Llega en ${ENVIOS.plazo} desde que lo despachamos.${cerca?' También podés retirarlo en Villa Luro, Floresta o Ramos Mejía.':''}</p>`:`<p>Es un pedido grande. <a href="https://wa.me/${WA}?text=${encodeURIComponent('¡Hola Mateiko! Quiero cotizar un envío a '+prov+'.')}">Pedinos la cotización por WhatsApp</a>.</p>`}
+ $('eres').innerHTML=!prov?'<p>Elegí tu provincia y te mostramos cuánto sale, a sucursal o a tu casa.</p>':c?`<div>A sucursal de Correo<b>${money(c.s)}</b><span class="apx">APROX.</span></div><div>A tu domicilio<b>${money(c.d)}</b><span class="apx">APROX.</span></div><p>Llega en ${ENVIOS.plazo} desde que lo despachamos.${cerca?' También podés retirarlo en Villa Luro, Floresta o Ramos Mejía.':''}</p>`:`<p>Es un pedido grande. <a href="https://wa.me/${WA}?text=${encodeURIComponent('¡Hola Mateiko! Quiero cotizar un envío a '+prov+'.')}">Pedinos la cotización por WhatsApp</a>.</p>`}
 $('eprov').innerHTML=provs();$('eprov').addEventListener('change',e=>setProv(e.target.value));$('eque').addEventListener('change',e=>{que=e.target.value;calcular()});
 $('enota').textContent=`Precios aproximados, según las tarifas de Correo Argentino de ${ENVIOS.vigencia}. Dependen del peso y del tamaño de la caja: te confirmamos el valor final por WhatsApp.`;
 
@@ -796,8 +797,8 @@ function drawCart(){
  const nom=$('nombre').value.trim(),com=$('coment').value.trim();
  const env=/^Envío/.test($('entrega').value),kg=pesoPedido(),co=env?cotiza(prov,kg):null;
  $('cenv').hidden=!env;$('cest').hidden=!prov||!n;
- $('cest').innerHTML=co?`Envío aproximado a ${prov}: <b>${money(co.s)}</b> a sucursal o <b>${money(co.d)}</b> a domicilio. Va aparte del total y te lo confirmamos por WhatsApp.`:kg?'Es un pedido grande: te cotizamos el envío por WhatsApp.':'Agregá el producto que querés grabar y te mostramos cuánto sale el envío.';
- const msg=`¡Hola Mateiko! Quiero hacer este pedido:\n${lines.join('\n')}\n\nTotal: ${money(t)}\nEntrega: ${$('entrega').value}${env&&prov?' a '+prov:''}`+(co?`\nEnvío aproximado que vi en la web: ${money(co.s)} a sucursal / ${money(co.d)} a domicilio`:'')+(gimgN?`\n(Ahora les mando ${gimgN} imagen${gimgN>1?'es':''} para el grabado)`:'')+(nom?`\nNombre: ${nom}`:'')+(com?`\nComentario: ${com}`:'');
+ $('cest').innerHTML=co?`<b>Envío APROX.</b> a ${prov}: <b>${money(co.s)}</b> a sucursal o <b>${money(co.d)}</b> a domicilio. Va aparte del total y te lo confirmamos por WhatsApp.`:kg?'Es un pedido grande: te cotizamos el envío por WhatsApp.':'Agregá el producto que querés grabar y te mostramos cuánto sale el envío.';
+ const msg=`¡Hola Mateiko! Quiero hacer este pedido:\n${lines.join('\n')}\n\nTotal: ${money(t)}\nEntrega: ${$('entrega').value}${env&&prov?' a '+prov:''}`+(co?`\nEnvío APROX. que vi en la web: ${money(co.s)} a sucursal / ${money(co.d)} a domicilio`:'')+(gimgN?`\n(Ahora les mando ${gimgN} imagen${gimgN>1?'es':''} para el grabado)`:'')+(nom?`\nNombre: ${nom}`:'')+(com?`\nComentario: ${com}`:'');
  $('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
  $('send').setAttribute('aria-disabled',n?'false':'true');
  {const has=g=>ks.some(k=>{if(k.startsWith('G:'))return false;const p=P.find(x=>x.id===k.split('|')[0]);return p&&g.some(x=>p.g.includes(x))});const need={mate:['mates','box'],termo:['ter'],vaso:['vas','tmc']},go={mate:'mates',termo:'ter',vaso:'vas'};const m=[...new Set(ks.filter(k=>k.startsWith('G:')&&gx[k]).map(k=>gx[k].prod))].find(x=>!has(need[x]));$('gfalta').hidden=!m;if(m)$('gfalta').innerHTML=`Los $7.000 son por el grabado. ¿Ya elegiste el ${GN[m]}?<button type="button" data-falta="${go[m]}">Elegir ${GN[m]}</button>`}
