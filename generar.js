@@ -46,7 +46,7 @@ for (const [ruta, cat, h1, texto] of PAGS) {
   s = cambiar(s, /<h2 id="catTitle">[^<]*<\/h2>/, `<h1 id="catTitle">${esc(h1)}</h1>`);
   s = cambiar(s, /<p class="sub" id="catSub">[^<]*<\/p>/, `<p class="sub" id="catSub">${esc(texto)}</p>`);
   s = cambiar(s, '<div class="grid" id="grid"></div>', '<div class="grid" id="grid">' + lista.map(p => ficha.tarjeta(p, '../')).join('') + '</div>');
-  s = s.replace(/(src|srcset|href)="(img\/|products\.js|envios\.js|(?:mates|box|termos|bombillas|canastas|vasos|yerberos)\/")/g, '$1="../$2');
+  s = s.replace(/(src|srcset|href)="(img\/|products\.js|envios\.js|opiniones\.js|(?:mates|box|termos|bombillas|canastas|vasos|yerberos)\/")/g, '$1="../$2');
   s = cambiar(s, '<img src="../img/logo-chico.webp" width="39"', '<a href="../" aria-label="Ir al inicio"><img src="../img/logo-chico.webp" width="39"');
   s = cambiar(s, 'alt="Logo Mateiko">', 'alt="Logo Mateiko"></a>');
   fs.mkdirSync(ruta, { recursive: true });
