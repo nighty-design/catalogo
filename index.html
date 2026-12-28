@@ -105,6 +105,7 @@ button,a.btn{font:inherit;cursor:pointer}
 .ops{background:var(--cream);padding:22px 0 24px;border-top:4px solid var(--navy)}
 .ops .cab{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .ops h2{font-size:clamp(24px,3.4vw,34px);color:var(--red)}
+.ops .cab p{margin:4px 0 0;font-size:14px;line-height:1.35}
 .ops .pausa{flex:none;width:44px;height:44px;border-radius:50%;border:3px solid var(--navy);background:#fff;color:var(--navy);display:grid;place-items:center;padding:0}
 .ops .cinta{display:flex;overflow-x:auto;scrollbar-width:none;padding:4px 0 8px;cursor:grab}
 .ops .cinta::-webkit-scrollbar{display:none}
@@ -115,7 +116,7 @@ button,a.btn{font:inherit;cursor:pointer}
 .op figcaption b{display:block;font-size:16px;color:var(--navy)}
 .op .ej{align-self:flex-start;background:var(--red);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px}
 </style>
-<section class="ops" id="ops" aria-label="Opiniones de compradores" hidden><div class="wrap cab"><h2>Lo que dicen quienes ya compraron</h2><button type="button" class="pausa" id="opPausa" aria-label="Pausar"></button></div><div class="cinta" id="opCinta" tabindex="0" role="group" aria-label="Opiniones, deslizá para ver más"></div></section>
+<section class="ops" id="ops" aria-label="Opiniones de compradores" hidden><div class="wrap cab"><div><h2>Opiniones destacadas</h2><p>Mostramos las de 4 y 5 estrellas de quienes compraron o recibieron algo nuestro.</p></div><button type="button" class="pausa" id="opPausa" aria-label="Pausar"></button></div><div class="cinta" id="opCinta" tabindex="0" role="group" aria-label="Opiniones, deslizá para ver más"></div></section>
 
 <style>
 [hidden]{display:none!important}

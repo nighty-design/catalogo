@@ -37,7 +37,7 @@ La web vive en dos cuentas tuyas: **GitHub** guarda los archivos y **Netlify** l
 
 ## Opiniones de compradores
 
-Compartí https://mateikogh.netlify.app/opinar/. Lo que escriben aparece solo en la portada, en más o menos un minuto, con nombre y localidad. Se muestran las últimas 40 y la sección no aparece si no hay ninguna.
+Compartí https://mateikogh.netlify.app/opinar/. Lo que escriben aparece solo en la portada, en más o menos un minuto, con nombre y localidad, si puntúa con 4 o 5 estrellas. Las de 1 a 3 quedan en privado: las leés en Netlify, en *Data & Storage → Blobs → opiniones-privadas*. La portada y el formulario avisan que es una selección: no saques ese aviso mientras exista el filtro. Se muestran las últimas 40 y la sección no aparece si no hay ninguna.
 
 Se frenan enlaces, teléfonos, insultos comunes y envíos repetidos. **Para sacar una** (insultos, spam o si la persona lo pide): entrá a https://mateikogh.netlify.app/opinar/?codigos, copiá su código y pegalo en `netlify/comun/ocultas.mjs`.
 
