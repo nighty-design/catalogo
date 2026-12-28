@@ -18,9 +18,9 @@ export default async (req, context) => {
       return j({ ok: true });
     }
     const [fuera, a, b] = await Promise.all([sacadas(context), claves(context, 'opiniones'), claves(context, 'opiniones-privadas')]);
-    const [pub, priv] = await Promise.all([leer(context, 'opiniones', a.slice(0, 300)), leer(context, 'opiniones-privadas', b.slice(0, 300))]);
+    const [pub, priv] = await Promise.all([leer(context, 'opiniones', a.slice(0, 1000)), leer(context, 'opiniones-privadas', b.slice(0, 1000))]);
     const l = [...pub.map(o => ({ ...o, privada: false })), ...priv.map(o => ({ ...o, privada: true }))]
-      .map(({ id, t, n, z, e, privada }) => ({ id, t, n, z, e: e || null, privada, sacada: fuera.has(id), f: fecha(id) })).sort((x, y) => y.f - x.f);
+      .map(({ id, t, n, z, e, privada }) => ({ id, t, n, z, e: e || null, privada: privada && !fuera.mostrar.has(id), sacada: fuera.has(id), f: fecha(id) })).sort((x, y) => y.f - x.f);
     return j(l);
   } catch (e) { console.error(e); return j({ error: 'servidor' }, 500); }
 };
