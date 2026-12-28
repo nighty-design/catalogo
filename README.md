@@ -37,13 +37,13 @@ La web vive en dos cuentas tuyas: **GitHub** guarda los archivos y **Netlify** l
 
 ## Opiniones de compradores
 
-Compartí https://mateikogh.netlify.app/opinar/. Lo que escriben con 4 o 5 estrellas aparece solo en la portada, con nombre y localidad. Las de 1 a 3 quedan en privado. La portada y el formulario avisan que es una selección: no saques ese aviso mientras exista el filtro.
+Compartí https://mateikogh.netlify.app/opinar/. Lo que escriben aparece solo en la portada, con nombre y localidad. Las que traen enlaces, teléfonos o insultos quedan en espera en el panel, para que decidas si se publican.
 
-**Panel privado:** `/opinar/panel/` muestra todas, también las privadas, y tiene un botón para sacar una de la web o volver a mostrarla. Se abre solo con el link completo, que termina con la clave. No lo compartas ni lo pongas acá: este repositorio es público. Para cambiar la clave, elegí una larga al azar, calculá su SHA-256 y reemplazá `HUELLA` en `netlify/functions/panel/index.mjs`.
+**Panel privado:** `/opinar/panel/` muestra todas, también las que están en espera, y tiene botones para publicarlas o sacarlas. Se abre solo con el link completo, que termina con la clave. No lo compartas ni lo pongas acá: este repositorio es público. Para cambiar la clave, elegí una larga al azar, calculá su SHA-256 y reemplazá `HUELLA` en `netlify/functions/panel/index.mjs`.
 
 **Planilla:** `/api/opiniones.csv` tiene las publicadas, para usar con `IMPORTDATA` en Google Sheets.
 
-Se frenan enlaces, teléfonos, insultos comunes y envíos repetidos. Las opiniones se guardan en Netlify (*Blobs*), no en GitHub.
+Las opiniones se guardan en Netlify (*Blobs*), no en GitHub.
 
 ## Cambiar las tarifas de envío
 

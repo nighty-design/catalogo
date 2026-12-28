@@ -38,7 +38,8 @@ button{font:inherit;cursor:pointer}
 .et{border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800;background:#e6e9f3;color:var(--navy)}
 .et.web{background:#146b36;color:#fff}.et.pri{background:#ffe0bd}.et.nu{background:var(--or)}
 .s{color:#b84a08;letter-spacing:1px;font-size:17px;line-height:1}
-.op button{justify-self:start;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:10px;padding:6px 14px;font-weight:700;min-height:44px}
+.bs{display:flex;flex-wrap:wrap;gap:8px}
+.op button{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:10px;padding:6px 14px;font-weight:700;min-height:44px}
 .op button.no{border-color:#b3261e;color:#b3261e}
 .op button:disabled{opacity:.5}
 .vacio{text-align:center;font-weight:500;padding:30px 10px}
@@ -57,13 +58,13 @@ const g=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.se
 const K=(location.hash.match(/k=([\w-]+)/)||[])[1]||g('mk_panel')||'';
 let L=null,tab='todas',ult=0,firma='',visto=+(g('mk_visto')||0),corte=visto;
 const estado=o=>o.sacada?'sacadas':o.privada?'privadas':'web';
-const TABS=[['todas','Todas'],['web','En la web'],['privadas','Privadas'],['sacadas','Sacadas']];
+const TABS=[['todas','Todas'],['web','En la web'],['privadas','En espera'],['sacadas','Sacadas']];
 const cuando=f=>{const d=new Date(f),h=d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),dia=x=>x.toDateString(),ay=new Date(Date.now()-864e5);return (dia(d)===dia(new Date())?'Hoy':dia(d)===dia(ay)?'Ayer':d.toLocaleDateString('es-AR',{day:'numeric',month:'short',year:'numeric'}))+' '+h};
 function dibujar(){
  const c={todas:L.length};TABS.slice(1).forEach(([k])=>c[k]=L.filter(o=>estado(o)===k).length);
  $('tabs').innerHTML=TABS.map(([k,n])=>`<button data-t="${k}" aria-pressed="${k===tab}">${n} ${c[k]}</button>`).join('');
  const v=L.filter(o=>tab==='todas'||estado(o)===tab);
- $('l').innerHTML=v.length?v.map(o=>{const e=estado(o),nu=o.f>corte;return `<article class="op${nu?' nueva':''}"><div class="sup">${nu?'<span class="et nu">Nueva</span>':''}<span class="et ${e==='web'?'web':e==='privadas'?'pri':''}">${{web:'En la web',privadas:'Privada, no se ve',sacadas:'Sacada'}[e]}</span>${o.e?`<span class="s" role="img" aria-label="${o.e} de 5 estrellas">${'★'.repeat(o.e)}${'☆'.repeat(5-o.e)}</span>`:''}<span>${cuando(o.f)}</span></div><p class="t">${esc(o.t)}</p><p class="q">${esc(o.n)}, ${esc(o.z)}</p><button data-id="${o.id}" data-s="${o.sacada?0:1}" class="${o.sacada?'':'no'}">${o.sacada?(o.privada?'Volver a privadas':'Volver a mostrar en la web'):(o.privada?'Archivar':'Sacar de la web')}</button></article>`}).join(''):'<p class="vacio">No hay opiniones acá.</p>'}
+ $('l').innerHTML=v.length?v.map(o=>{const e=estado(o),nu=o.f>corte;return `<article class="op${nu?' nueva':''}"><div class="sup">${nu?'<span class="et nu">Nueva</span>':''}<span class="et ${e==='web'?'web':e==='privadas'?'pri':''}">${{web:'En la web',privadas:'En espera, no se ve',sacadas:'Sacada'}[e]}</span>${o.e?`<span class="s" role="img" aria-label="${o.e} de 5 estrellas">${'★'.repeat(o.e)}${'☆'.repeat(5-o.e)}</span>`:''}<span>${cuando(o.f)}</span></div><p class="t">${esc(o.t)}</p><p class="q">${esc(o.n)}, ${esc(o.z)}</p><div class="bs">${e==='web'?'':`<button data-id="${o.id}" data-s="0">${e==='privadas'?'Publicar en la web':'Volver a mostrar en la web'}</button>`}${e==='sacadas'?'':`<button data-id="${o.id}" data-s="1" class="no">${e==='web'?'Sacar de la web':'Descartar'}</button>`}</div></article>`}).join(''):'<p class="vacio">No hay opiniones acá.</p>'}
 async function pedir(){
  try{const r=await fetch('/api/panel',{headers:{'x-clave':K},cache:'no-store'});
   if(r.status===401){$('est').textContent='Este link no tiene acceso';$('l').innerHTML='<p class="vacio">Abrí el panel con tu link completo, el que termina con la clave.</p>';$('act').hidden=true;clearInterval(reloj);return}
