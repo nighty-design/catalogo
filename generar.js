@@ -4,7 +4,19 @@ const fs = require('fs');
 const ficha = require('./ficha.js');
 const URL_BASE = 'https://mateikogh.netlify.app/';
 const html = fs.readFileSync('index.html', 'utf8');
-const P = new Function(fs.readFileSync('products.js', 'utf8') + ';return P')().filter(p => !p.off);
+const TODOS = new Function(fs.readFileSync('products.js', 'utf8') + ';return P')();
+const P = TODOS.filter(p => !p.off);
+// Al publicar, las páginas ya salen con el stock y los precios de la última revisión (después se actualizan solas con /api/stock.js)
+const alDia = async () => {
+  if (process.env.NETLIFY) try {
+    const r = await fetch(URL_BASE + 'api/stock.js?t=' + Date.now(), { signal: AbortSignal.timeout(10000) }), w = {};
+    if (r.ok) new Function('window', await r.text())(w);
+    if (w.MKS) for (const p of P) { if (w.MKS.p[p.id] && !p.fijo) p.p = w.MKS.p[p.id]; if (w.MKS.s.includes(p.id)) p.sin = 1; }
+    console.log('stock y precios:', w.MKS ? 'al día' : 'sin datos, van los de products.js');
+  } catch (e) { console.log('stock y precios: no se pudo leer, van los de products.js', e.message); }
+  if (process.env.NETLIFY) fs.writeFileSync('products.js', 'const P=[\n' + TODOS.map(({ sin, ...p }) => JSON.stringify(p)).join(',\n') + '\n];\n');
+  fs.writeFileSync('netlify/comun/lista.mjs', '// Generado por generar.js: no editar\nexport default ' + JSON.stringify(TODOS.map(({ id, t, p, cod, fijo, off, g, img }) => ({ id, t, p, cod, fijo, off, g: g[0], img }))) + ';\n');
+};
 // Si se cambió una foto y no se rehízo su miniatura, se descarta la vieja: la página usa la foto grande
 if (fs.existsSync('img/m/lista.json')) for (const [m, [f, sha]] of Object.entries(JSON.parse(fs.readFileSync('img/m/lista.json', 'utf8')))) {
   const vale = fs.existsSync(f) && require('crypto').createHash('sha1').update(fs.readFileSync(f)).digest('hex') === sha;
@@ -25,6 +37,7 @@ function cambiar(s, a, b) {
   if (n !== 1) throw new Error(`Esperaba 1 vez y encontré ${n}: ${a}`);
   return s.replace(a, () => b);
 }
+alDia().then(() => {
 for (const [ruta, cat, h1, texto] of PAGS) {
   const lista = P.filter(p => p.g.includes(cat));
   if (!lista.length) throw new Error('Categoría sin productos: ' + cat);
@@ -73,3 +86,4 @@ for (const p of P) {
 console.log('productos', P.length);
 const hoy = new Date().toISOString().slice(0, 10);
 fs.writeFileSync('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ['', ...PAGS.map(p => p[0] + '/'), ...P.map(p => `producto/${p.id}/`)].map(u => `<url><loc>${URL_BASE}${u}</loc><lastmod>${hoy}</lastmod></url>`).join('') + '</urlset>\n');
+}).catch(e => { console.error(e); process.exit(1); });

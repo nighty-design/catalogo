@@ -39,7 +39,7 @@ La web vive en dos cuentas tuyas: **GitHub** guarda los archivos y **Netlify** l
 
 Compartí https://mateikogh.netlify.app/opinar/. Lo que escriben aparece solo en la portada, con nombre y localidad. Las que traen enlaces, teléfonos o insultos quedan en espera en el panel, para que decidas si se publican.
 
-**Panel privado:** `/opinar/panel/` muestra todas, también las que están en espera, y tiene botones para publicarlas o sacarlas. Se abre solo con el link completo, que termina con la clave. No lo compartas ni lo pongas acá: este repositorio es público. Para cambiar la clave, elegí una larga al azar, calculá su SHA-256 y reemplazá `HUELLA` en `netlify/functions/panel/index.mjs`.
+**Panel privado:** `/opinar/panel/` muestra todas, también las que están en espera, y tiene botones para publicarlas o sacarlas. Se abre solo con el link completo, que termina con la clave. No lo compartas ni lo pongas acá: este repositorio es público. Para cambiar la clave, elegí una larga al azar, calculá su SHA-256 y reemplazá `HUELLA` en `netlify/comun/clave.mjs`.
 
 **Planilla:** `/api/opiniones.csv` tiene las publicadas, para usar con `IMPORTDATA` en Google Sheets.
 

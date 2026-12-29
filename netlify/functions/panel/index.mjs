@@ -1,13 +1,10 @@
 // Panel privado de /opinar/panel/: todas las opiniones, y sacarlas o volver a mostrarlas.
-// Acá solo está la huella de la clave (SHA-256): con esto no se puede averiguar la clave.
-import { createHash, timingSafeEqual } from 'node:crypto';
+import { pasa } from '../../comun/clave.mjs';
 import { sacadas, marcar, leer, claves, fecha } from '../../comun/datos.mjs';
-const HUELLA = Buffer.from('df3ba4426f159cbc07db576505a8c528e41f02d07c2b861b8dfd97c1bdb7733b', 'hex');
-const pasa = k => timingSafeEqual(createHash('sha256').update(k || '').digest(), HUELLA);
 const j = (d, status = 200) => Response.json(d, { status, headers: { 'Cache-Control': 'private, no-store' } });
 
 export default async (req, context) => {
-  if (!pasa(req.headers.get('x-clave'))) return j({ error: 'clave' }, 401);
+  if (!pasa(req)) return j({ error: 'clave' }, 401);
   try {
     if (req.method === 'POST') {
       const d = await req.json().catch(() => null);

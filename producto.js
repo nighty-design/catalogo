@@ -3,6 +3,8 @@ const PID=document.querySelector('.pp').dataset.id,PR=P.find(p=>p.id===PID),RUTA
 function setCat(c){location.href=ROOT+(RUTAS[c]||'')+'/'}
 function pintar(){$('c_'+PID).innerHTML=ctrl(PID).replace('>Agregar<','>Agregar al pedido<');$('precioP').textContent=money(unit(keyOf(PID)))}
 if(PR){
+ $('foto').classList.toggle('sinst',!!PR.sin);
+ document.querySelectorAll('.otros .card[data-p]').forEach(c=>{const o=P.find(p=>p.id===c.dataset.p);if(!o)return;c.classList.toggle('sinst',!!o.sin);c.querySelector('.price').textContent=money(o.p)});
  $('extrasP').innerHTML=extras(PR);pintar();
  document.addEventListener('click',e=>{if(e.target.closest('[data-a]'))pintar()});
  document.addEventListener('change',e=>{if(e.target.closest('input[data-x]'))pintar()});
