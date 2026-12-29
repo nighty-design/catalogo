@@ -6,7 +6,7 @@ const CAMPOS = 'id,name,is_in_stock,prices';
 const DESDE = 88790; // los códigos más nuevos que este se avisan como productos nuevos en la primera revisión
 const TOPE = 0.4;    // un cambio de precio mayor al 40% no se aplica solo: queda para confirmar en el panel
 const texto = s => String(s).replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
-const cods = p => [].concat(p.cod || []);
+const cods = p => [].concat(p.cod ?? []); // "cod":0 = no está en el listado: queda sin stock
 
 export function precio(costo, g, ganancia = Netlify.env.get('STOCK_GANANCIA') || '') {
   const [gral, ...otras] = ganancia.split(','), propia = otras.map(x => x.split(':')).find(x => x[0] === g);
@@ -46,9 +46,9 @@ export function comparar(antes, m, l, ahora, ganancia) {
   if (m.size < 200 || m.size < e.total * 0.7) throw new Error(`El listado vino incompleto (${m.size})`);
   const con = l.filter(p => cods(p).length), idos = con.filter(p => cods(p).every(c => !m.has(c))).map(p => p.id);
   if (idos.length > 60 && idos.length > (e.idos || []).length + 40) throw new Error('Faltan demasiados productos en el listado');
-  const eraSin = new Set(e.sin), sin = [], p2 = {}, frenados = [], cambios = [];
+  const eraSin = new Set(e.sin), tengo = new Set(e.tengo || []), sin = [], p2 = {}, frenados = [], cambios = [];
   for (const p of con) {
-    const x = cods(p).map(c => m.get(c)).filter(Boolean), hay = x.some(y => y.s);
+    const x = cods(p).map(c => m.get(c)).filter(Boolean), hay = x.some(y => y.s) || tengo.has(p.id);
     if (!hay) sin.push(p.id);
     if (antes && hay === eraSin.has(p.id)) cambios.push({ t: ahora, id: p.id, k: hay ? 'vuelve' : 'sin' });
     if (!antes && !hay) cambios.push({ t: ahora, id: p.id, k: 'sin' });
@@ -65,7 +65,7 @@ export function comparar(antes, m, l, ahora, ganancia) {
   // Los que ya se avisaron: se les actualiza el stock y el costo, y se sacan los que ya se sumaron a la web
   const previos = e.nuevos.filter(x => !nuestros.has(x.c)).map(x => { const y = m.get(x.c); return { ...x, s: !!y && y.s, costo: y ? y.p : x.costo }; });
   for (const c of m.keys()) vistos.add(c);
-  return { t: ahora, error: null, total: m.size, sin, p: p2, idos, frenados, vistos: [...vistos], nuevos: [...nuevos, ...previos].slice(0, 300), cambios: [...cambios, ...e.cambios].slice(0, 400) };
+  return { t: ahora, error: null, tengo: [...tengo], total: m.size, sin, p: p2, idos, frenados, vistos: [...vistos], nuevos: [...nuevos, ...previos].slice(0, 300), cambios: [...cambios, ...e.cambios].slice(0, 400) };
 }
 export async function revisar(context) {
   const antes = await leerEstado(context), ahora = Date.now();
@@ -86,6 +86,12 @@ export async function revisar(context) {
 export async function aceptar(context, id) {
   const e = await leerEstado(context), f = e && e.frenados.find(x => x.id === id); if (!f) return null;
   e.p[id] = f.a; e.frenados = e.frenados.filter(x => x !== f); e.cambios.unshift({ t: Date.now(), id, k: 'precio', de: f.de, a: f.a });
+  await guardar(context, e); return e;
+}
+// "Lo tengo igual": se vende aunque no figure con stock
+export async function tengo(context, id, si) {
+  const e = await leerEstado(context); if (!e) return null;
+  e.tengo = (e.tengo || []).filter(x => x !== id); e.sin = e.sin.filter(x => x !== id); if (si) e.tengo.push(id); else e.sin.push(id);
   await guardar(context, e); return e;
 }
 export const nombre = id => (lista.find(p => p.id === id) || {}).t || id;

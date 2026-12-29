@@ -71,9 +71,20 @@ La descripción larga se arma con el título y la descripción corta. Para escri
 
 En `index.html`, no borres las marcas `/*<tienda>*/`: indican qué parte del pedido usan también esas páginas. Para verlas en tu compu: `node generar.js` y abrí la carpeta con un servidor local (`python3 -m http.server`).
 
+## Stock y precios automáticos
+
+Todas las mañanas (7:52) la web compara sus productos con el listado de reposición: actualiza los precios, marca con la banda "Sin stock" los que se agotaron y la saca cuando vuelven. `/api/stock.js` se lo pasa a las páginas. El panel privado `/opinar/panel/stock/` muestra los cambios y los productos nuevos, y tiene un botón para revisar en el momento.
+
+En `products.js`:
+
+- `"cod"` es el código del producto en ese listado. Con `"cod":0` queda sin stock; si no tiene `cod`, no se controla.
+- `"fijo":1` deja el precio que pongas vos: la revisión no lo cambia. **Si cambiás un precio a mano, agregá `"fijo":1`**, porque si no vuelve al calculado.
+
+Un cambio de precio de más de 40% no se aplica solo: espera en el panel. La dirección del listado y el margen están en Netlify (*Environment variables*, `STOCK_ORIGEN` y `STOCK_GANANCIA`), no acá.
+
 ## Ocultar un producto sin borrarlo
 
-Agregale `"off":1` en `products.js`. Para volver a mostrarlo, sacá esa marca. Hoy están ocultos los del Día de la Madre, los del Día del Padre, los rancheros sin stock y un box duplicado.
+Agregale `"off":1` en `products.js`. Para volver a mostrarlo, sacá esa marca. Hoy están ocultos los del Día de la Madre, los del Día del Padre, tres rancheros y un box duplicado.
 
 ## Avisos por fecha
 
