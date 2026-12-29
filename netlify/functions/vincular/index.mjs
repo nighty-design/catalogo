@@ -1,9 +1,10 @@
 import { createHash } from 'node:crypto';
-import semilla from './semilla.mjs';
-import { origen } from '../../comun/stock.mjs';
-const N = s => s.normalize('NFD').toLowerCase().replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '');
-export default async () => { const t0 = Date.now(), m = await origen(), h = new Map(), dob = [];
-  for (const x of m.values()) { const k = createHash('sha256').update(N(x.n)).digest('hex').slice(0, 10); if (h.has(k)) dob.push([x.c, h.get(k), x.n]); else h.set(k, x.c); }
-  const ok = [], no = []; for (const [id, k] of Object.entries(semilla)) h.has(k) ? ok.push(id + ':' + h.get(k)) : no.push(id);
-  const s = ok.join(' '); return new Response(`${m.size} productos, ${Date.now() - t0} ms\nsha ${createHash('sha256').update(s).digest('hex').slice(0, 16)}\nok ${ok.length}\nno: ${no.join(' ')}\ndobles: ${JSON.stringify(dob)}\n${s}`); };
+import { f, ct, cods } from './semilla.mjs';
+const H = s => createHash('sha256').update(s).digest('hex').slice(0, 10);
+export default async () => { const base = Netlify.env.get('STOCK_ORIGEN'), m = new Map();
+  const g = async q => { const r = await fetch(`${base}/wp-json/wc/store/v1/products?per_page=100&_fields=id,name,images&${q}`); for (const x of await r.json()) for (const i of x.images || []) { const k = H(decodeURI(i.src).split('/uploads/').pop()); m.set(k, [...(m.get(k) || []), [x.id, x.name]]); } };
+  await Promise.all([1, 2, 3, 4, 5, 6].map(n => g('page=' + n)).concat(g('stock_status=outofstock')));
+  const o = Object.entries(f).filter(([, k]) => m.has(k)).map(([i, k]) => i + ' ' + JSON.stringify(m.get(k)));
+  const mal = Object.entries(ct).filter(([i, k]) => m.has(k) && !m.get(k).some(x => x[0] == cods[i])).map(([i, k]) => i + ':' + cods[i] + ' ' + JSON.stringify(m.get(k)));
+  return new Response(`fotos ${m.size}\nrenombrados:\n${o.join('\n')}\n\ncontrol: coinciden ${Object.entries(ct).filter(([i, k]) => m.has(k) && m.get(k).some(x => x[0] == cods[i])).length} de ${Object.keys(ct).length}, distintos:\n${mal.join('\n')}`); };
 export const config = { path: '/api/vincular' };
