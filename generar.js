@@ -15,7 +15,7 @@ const alDia = async () => {
     console.log('stock y precios:', w.MKS ? 'al día' : 'sin datos, van los de products.js');
   } catch (e) { console.log('stock y precios: no se pudo leer, van los de products.js', e.message); }
   if (process.env.NETLIFY) fs.writeFileSync('products.js', 'const P=[\n' + TODOS.map(({ sin, ...p }) => JSON.stringify(p)).join(',\n') + '\n];\n');
-  fs.writeFileSync('netlify/comun/lista.mjs', '// Generado por generar.js: no editar\nexport default ' + JSON.stringify(TODOS.map(({ id, t, p, cod, fijo, off, g, img }) => ({ id, t, p, cod, fijo, off, g: g[0], img }))) + ';\n');
+  fs.writeFileSync('netlify/comun/lista.mjs', '// Generado por generar.js: no editar\nexport default ' + JSON.stringify(TODOS.map(({ id, t, p, cod, fijo, off, g, gp, img }) => ({ id, t, p, cod, fijo, off, g: gp || g[0], img }))) + ';\n');
 };
 // Si se cambió una foto y no se rehízo su miniatura, se descarta la vieja: la página usa la foto grande
 if (fs.existsSync('img/m/lista.json')) for (const [m, [f, sha]] of Object.entries(JSON.parse(fs.readFileSync('img/m/lista.json', 'utf8')))) {

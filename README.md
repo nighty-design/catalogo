@@ -78,6 +78,7 @@ Todas las mañanas (7:52) la web compara sus productos con el listado de reposic
 En `products.js`:
 
 - `"cod"` es el código del producto en ese listado. Con `"cod":0` queda sin stock; si no tiene `cod`, no se controla.
+- `"gp"` calcula el precio como si fuera de otra categoría (por ejemplo `"gp":"box"` en un combo que figura entre los termos).
 - `"fijo":1` deja el precio que pongas vos: la revisión no lo cambia. **Si cambiás un precio a mano, agregá `"fijo":1`**, porque si no vuelve al calculado.
 
 Un cambio de precio de más de 40% no se aplica solo: espera en el panel. La dirección del listado y el margen están en Netlify (*Environment variables*, `STOCK_ORIGEN` y `STOCK_GANANCIA`), no acá.
