@@ -344,6 +344,11 @@ button,a.btn{font:inherit;cursor:pointer}
 .card{background:var(--card);border:3px solid var(--navy);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:6px 6px 0 var(--navy)}
 .card .ph{position:relative;aspect-ratio:1;background:#fff;border-bottom:3px solid var(--navy)}
 .card .ph img{width:100%;height:100%;object-fit:cover}
+/* banda "Sin stock" sobre la foto */
+.sinst .ph::after,.foto.sinst::after{content:"SIN STOCK";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);background:var(--red);color:#fff;border-block:3px solid var(--navy);font:800 22px/1 Rubik,system-ui,sans-serif;letter-spacing:.12em;text-align:center;padding:12px 6px;pointer-events:none}
+.sinst .ph img,.foto.sinst img{filter:grayscale(.75);opacity:.6}
+.agot{display:inline-flex;align-items:center;border:3px solid #6b7590;color:#4a5470;background:#e9ebf1;border-radius:12px;padding:8px 14px;font-weight:800;min-height:44px}
+.seacabo{background:#ffe0bd;border:2px solid var(--navy);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-weight:500;font-size:15px}
 .gnav{position:absolute;right:8px;bottom:8px;background:var(--navy);color:var(--cream);border:0;border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px;cursor:pointer;min-height:32px}
 .tag{position:absolute;left:10px;top:10px;background:var(--red);color:#fff;font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px}
 .card .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
@@ -475,6 +480,7 @@ footer .disp{font-size:28px;color:var(--or2);display:block;margin-bottom:6px}
 </aside>
 
 <script src="products.js"></script>
+<script src="/api/stock.js"></script>
 <script src="envios.js"></script>
 <script src="opiniones.js"></script>
 <script>
@@ -482,6 +488,9 @@ footer .disp{font-size:28px;color:var(--or2);display:block;margin-bottom:6px}
 /*<tienda>*/
 const WA='5491151125106',GPRICE=7000;
 for(let i=P.length;i--;)if(P[i].off)P.splice(i,1); // productos ocultos: "off":1 en products.js
+/* stock y precios al día: los trae /api/stock.js, que se revisa solo todas las mañanas */
+{const m=window.MKS;if(m)P.forEach(p=>{if(m.p[p.id]&&!p.fijo)p.p=m.p[p.id];p.sin=m.s.includes(p.id)})}
+let agotados=[];
 const ROOT=document.documentElement.dataset.root||'';P.forEach(p=>{p.img=ROOT+p.img;p.imgs=(p.imgs||[]).map(x=>ROOT+x)});
 const TOP=['box5','box9','cam2','ter29','tor12','imp3','box1','tmc15','ter33','imp1','box4','ter14','tor11','ran2','box24','imp12','yer3','box19','bom13','can15','vas19','ter38'];
 const topOf=id=>{const i=TOP.indexOf(id);return i<0?999:i};
@@ -498,7 +507,8 @@ const foto=(f,mas='')=>`<img${mas} src="${esc(f.replace(/img\/([^/]+)\.\w+$/,'im
 const money=n=>'$'+n.toLocaleString('es-AR');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let cart={},gx={},sel={},cat=document.documentElement.dataset.cat||'all',sub='mates',q='',ord='top',maxP=0;
-const leer=()=>{try{const s=JSON.parse(localStorage.getItem('mk_cart3')||'{}');cart=s.cart||{};gx=s.gx||{}}catch(e){}};
+const leer=()=>{try{const s=JSON.parse(localStorage.getItem('mk_cart3')||'{}');cart=s.cart||{};gx=s.gx||{}}catch(e){}
+ Object.keys(cart).forEach(k=>{const p=!k.startsWith('G:')&&P.find(x=>x.id===k.split('|')[0]);if(p&&p.sin){delete cart[k];if(!agotados.includes(p.t))agotados.push(p.t)}})};
 const h=window.claude&&window.claude.hot;
 leer();if(h&&h.data&&h.data.cart){cart=h.data.cart;gx=h.data.gx||{};sel=h.data.sel||{}}
 {const a=AVISOS.find(x=>Date.now()<new Date(x[0]));if(a){$('aviso').innerHTML=a[1];$('aviso').hidden=false}if(Date.now()>=new Date(FIESTAS))$('h1')&&($('h1').textContent='Mates con tu sello')}
@@ -808,17 +818,17 @@ $('precio').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 P.forEach((p,i)=>p._i=i);$('ord').addEventListener('change',e=>{ord=e.target.value;draw()});
 
 /*<tienda>*/
-function ctrl(id){const k=keyOf(id),n=cart[k]||0;return n?`<div class="qty"><button data-a="-" data-k="${k}" aria-label="Quitar uno">−</button><span>${n}</span><button data-a="+" data-k="${k}" aria-label="Agregar uno">+</button></div>`:`<button class="add" data-a="+" data-k="${k}">Agregar</button>`}
+function ctrl(id){if((P.find(p=>p.id===id)||{}).sin)return '<span class="agot">Sin stock</span>';const k=keyOf(id),n=cart[k]||0;return n?`<div class="qty"><button data-a="-" data-k="${k}" aria-label="Quitar uno">−</button><span>${n}</span><button data-a="+" data-k="${k}" aria-label="Agregar uno">+</button></div>`:`<button class="add" data-a="+" data-k="${k}">Agregar</button>`}
 const exFor=p=>p.g.includes('mates')?EX.filter(x=>x[0]==='chau'||!/bombilla/i.test(p.t)):p.g[0]==='ter'?EX.filter(x=>!/bombilla/i.test(p.t)||x[0]==='chau'):['box','bom'].includes(p.g[0])?EX.filter(x=>x[0]==='chau'):[];
-function extras(p){const s=sel[p.id]||[],X=exFor(p);return !X.length?'': `<details class="ex"${s.length||matchMedia('(min-width:601px)').matches?' open':''}><summary>Sumale</summary>${X.map(([k,l,v])=>`<label><input type="checkbox" data-id="${p.id}" data-x="${k}" ${s.includes(k)?'checked':''}><span>${l}</span><em>+${money(v)}</em></label>`).join('')}</details>`}
+function extras(p){const s=sel[p.id]||[],X=exFor(p);return p.sin||!X.length?'': `<details class="ex"${s.length||matchMedia('(min-width:601px)').matches?' open':''}><summary>Sumale</summary>${X.map(([k,l,v])=>`<label><input type="checkbox" data-id="${p.id}" data-x="${k}" ${s.includes(k)?'checked':''}><span>${l}</span><em>+${money(v)}</em></label>`).join('')}</details>`}
 /*</tienda>*/
 const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 let tanda=0,resto=()=>{}; // las primeras tarjetas salen ya; el resto, de a poco, para no trabar la página
 function draw(){
  const nq=norm(q);
  const list=P.filter(p=>(cat==='all'||p.g.includes(cat))&&(cat!=='mates'||p.g.includes(sub))&&(!maxP||p.p<=maxP)&&(!nq||nq.split(/\s+/).every(w=>norm(p.t+' '+p.d).includes(w))));
- const SO={top:(a,b)=>topOf(a.id)-topOf(b.id)||b._i-a._i,new:(a,b)=>b._i-a._i,old:(a,b)=>a._i-b._i,lo:(a,b)=>a.p-b.p||a._i-b._i,hi:(a,b)=>b.p-a.p||a._i-b._i};list.sort(SO[ord]||SO.top);
- const una=(p,i)=>`<article class="card" id="p-${p.id}"><div class="ph">${foto(p.img,(i<4?'':' loading="lazy"')+' width="480" height="480" decoding="async"')} alt="${esc(p.t)}">${(p.imgs||[]).length>1?`<button class="gnav" data-gal="${p.id}" aria-label="Ver otra foto">1/${p.imgs.length} ›</button>`:''}</div><div class="bd"><h3><a href="${ROOT}producto/${p.id}/">${esc(p.t)}</a></h3><p>${esc(p.d)}</p><span class="ver" aria-hidden="true">Ver detalles ›</span><div class="row"><span class="price">${money(p.p)}</span><span id="c_${p.id}">${ctrl(p.id)}</span></div>${extras(p)}</div></article>`;
+ const SO={top:(a,b)=>!!a.sin-!!b.sin||topOf(a.id)-topOf(b.id)||b._i-a._i,new:(a,b)=>b._i-a._i,old:(a,b)=>a._i-b._i,lo:(a,b)=>a.p-b.p||a._i-b._i,hi:(a,b)=>b.p-a.p||a._i-b._i};list.sort(SO[ord]||SO.top);
+ const una=(p,i)=>`<article class="card${p.sin?' sinst':''}" id="p-${p.id}"><div class="ph">${foto(p.img,(i<4?'':' loading="lazy"')+' width="480" height="480" decoding="async"')} alt="${esc(p.t)}">${(p.imgs||[]).length>1?`<button class="gnav" data-gal="${p.id}" aria-label="Ver otra foto">1/${p.imgs.length} ›</button>`:''}</div><div class="bd"><h3><a href="${ROOT}producto/${p.id}/">${esc(p.t)}</a></h3><p>${esc(p.d)}</p><span class="ver" aria-hidden="true">Ver detalles ›</span><div class="row"><span class="price">${money(p.p)}</span><span id="c_${p.id}">${ctrl(p.id)}</span></div>${extras(p)}</div></article>`;
  clearTimeout(tanda);let puestas=24;resto=()=>{};
  $('grid').innerHTML=list.length?list.slice(0,puestas).map(una).join(''):`<p class="empty">No encontramos productos así. <a href="https://wa.me/${WA}?text=${encodeURIComponent('¡Hola Mateiko! Estoy buscando: '+(q||'un regalo'))}">Preguntanos por WhatsApp</a> y te ayudamos.</p>`;
  const sumar=n=>{$('grid').insertAdjacentHTML('beforeend',list.slice(puestas,puestas+n).map((p,i)=>una(p,puestas+i)).join(''));puestas+=n};
@@ -831,9 +841,9 @@ const GN={mate:'mate',termo:'termo',vaso:'vaso térmico'},FN=new Proxy({},{get:(
 function drawCart(){
  const ks=Object.keys(cart).filter(k=>cart[k]>0);
  let n=0,t=0,gimgN=0;const lines=[];
- $('items').innerHTML=ks.length?ks.map(k=>{const c=cart[k],u=unit(k);
+ $('items').innerHTML=(agotados.length?`<p class="seacabo">Sacamos de tu pedido, porque se quedó sin stock: ${agotados.map(esc).join(', ')}.</p>`:'')+(ks.length?ks.map(k=>{const c=cart[k],u=unit(k);
   if(k.startsWith('G:')){const g=gx[k];if(!g)return'';n+=c;t+=c*u;const dn=g.dir?` (${g.dir==='h'?'horizontal':'vertical'})`:'';lines.push(`• ${c} x Grabado personalizado en ${GN[g.prod]}${dn}: ${g.desc||'"'+g.txt+'"'} (letra ${FN[g.font]}, ${IN[g.icon]}${g.n?`, ${g.n} imagen${g.n>1?'es':''} que adjunto en orden`:''}) (${money(c*u)})`);if(g.code)lines.push(`   Código de diseño: ${g.code}`);if(g.n)gimgN+=g.n;const th=(GIMG[k]||[]).map(s=>`<img src="${s}" alt="" style="width:28px;height:28px;object-fit:contain;background:#fff;border-radius:4px;margin:2px 2px 0 0">`).join('');return `<div class="it"><div class="gi">Grabado</div><div><b>Grabado en ${GN[g.prod]}${dn}</b><small><i>${esc(g.desc||'"'+g.txt+'"')} · ${FN[g.font]} · ${IN[g.icon]}${g.n?` · ${g.n} img.`:''}</i>${th?`<span style="display:block">${th}</span>`:''}${money(u)} c/u</small></div><div class="qty"><button data-a="-" data-k="${k}" aria-label="Quitar uno">−</button><span>${c}</span><button data-a="+" data-k="${k}" aria-label="Agregar uno">+</button></div></div>`}
-  const [id,e]=k.split('|');const p=P.find(x=>x.id===id);if(!p)return'';n+=c;t+=c*u;const ex=(e?e.split(','):[]).map(x=>(EX.find(z=>z[0]===x)||[0,''])[1]);lines.push(`• ${c} x ${p.t}${ex.length?' + '+ex.join(' + '):''} (${money(c*u)})`);return `<div class="it">${foto(p.img)} alt=""><div><b>${esc(p.t)}</b><small>${ex.length?`<i>+ ${esc(ex.join(' + '))}</i>`:''}${money(u)} c/u</small></div><div class="qty"><button data-a="-" data-k="${k}" aria-label="Quitar uno">−</button><span>${c}</span><button data-a="+" data-k="${k}" aria-label="Agregar uno">+</button></div></div>`}).join(''):'<p class="empty">Todavía no agregaste productos. Elegí lo que te guste del catálogo.</p>';
+  const [id,e]=k.split('|');const p=P.find(x=>x.id===id);if(!p)return'';n+=c;t+=c*u;const ex=(e?e.split(','):[]).map(x=>(EX.find(z=>z[0]===x)||[0,''])[1]);lines.push(`• ${c} x ${p.t}${ex.length?' + '+ex.join(' + '):''} (${money(c*u)})`);return `<div class="it">${foto(p.img)} alt=""><div><b>${esc(p.t)}</b><small>${ex.length?`<i>+ ${esc(ex.join(' + '))}</i>`:''}${money(u)} c/u</small></div><div class="qty"><button data-a="-" data-k="${k}" aria-label="Quitar uno">−</button><span>${c}</span><button data-a="+" data-k="${k}" aria-label="Agregar uno">+</button></div></div>`}).join(''):'<p class="empty">Todavía no agregaste productos. Elegí lo que te guste del catálogo.</p>');
  $('count').textContent=n;$('total').textContent=money(t);$('fabTotal').textContent=money(t)+' ('+n+')';
  $('fab').classList.toggle('on',n>0&&!$('sheet').classList.contains('on'));
  const nom=$('nombre').value.trim(),com=$('coment').value.trim();

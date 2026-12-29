@@ -43,10 +43,11 @@ button{font:inherit;cursor:pointer}
 .op button.no{border-color:#b3261e;color:#b3261e}
 .op button:disabled{opacity:.5}
 .vacio{text-align:center;font-weight:500;padding:30px 10px}
+.cam{display:flex;gap:8px;max-width:760px;margin:0 auto;padding:0 16px 12px}.cam a{flex:1;text-align:center;color:var(--cream);text-decoration:none;font-weight:800;border:2px solid var(--cream);border-radius:12px;padding:9px 8px}.cam a[aria-current]{background:var(--cream);color:var(--navy)}
 </style>
 </head>
 <body>
-<header><div class="w tit"><img src="../../img/logo-chico.webp" alt=""><div style="flex:1"><h1>Mis opiniones</h1><p class="est" id="est" role="status">Cargando…</p></div><button class="act" id="act">Actualizar</button></div></header>
+<header><div class="w tit"><img src="../../img/logo-chico.webp" alt=""><div style="flex:1"><h1>Mis opiniones</h1><p class="est" id="est" role="status">Cargando…</p></div><button class="act" id="act">Actualizar</button></div><nav class="cam" aria-label="Paneles"><a href="./" aria-current=page>Opiniones</a><a href="stock/">Stock y precios</a></nav></header>
 <main>
 <div class="tabs" id="tabs" role="group" aria-label="Filtrar" style="max-width:760px;margin:0 auto"></div>
 <div class="w" id="l"></div>
