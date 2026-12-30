@@ -21,7 +21,7 @@ const ENVIOS={
 
  /* Kilos aproximados de cada producto ya embalado, por categoría.
     Si uno pesa distinto, agregale "kg":1.5 a ese producto en products.js */
- pesos:{mates:0.8, box:1, ter:1.3, bom:0.2, can:2.5, vas:0.6, yer:0.6},
+ pesos:{mates:0.8, com:4, box:1, ter:1.3, bom:0.2, can:2.5, vas:0.6, yer:0.6},
  pesosExtra:{chata:0.1, loro:0.1, chau:0.5},
 
  /* Opciones para quien todavía no armó el pedido: texto y kilos */

@@ -1,6 +1,6 @@
 # Catálogo Mateiko
 
-Catálogo online de mates, bombillas, termos, canastas, vasos, yerberos y box de regalo. Los pedidos se hacen por WhatsApp.
+Catálogo online de mates, combos, bombillas, termos, canastas, vasos, yerberos y box de regalo. Los pedidos se hacen por WhatsApp.
 
 ## Cómo verlo
 
@@ -60,8 +60,11 @@ Abrí `products.js`. Cada producto se ve así:
 ```
 
 - `p` es el precio en pesos, sin puntos.
-- `g` es la categoría: `mates` + subcategoría (`imp`, `tor`, `cam`, `cri`, `tmc`, `ran`), o `box`, `ter`, `bom`, `can`, `vas`, `yer`.
+- `g` es la categoría: `mates` + subcategoría (`imp`, `tor`, `cam`, `cri`, `tmc`, `ran`), o `com` (combos), `box`, `ter`, `bom`, `can`, `vas`, `yer`.
 - `imgs` lista todas las fotos del producto (la página muestra un botón para pasarlas).
+- `inc` (en los combos) es la lista de lo que trae: sale en "Incluye".
+
+Los combos tienen `"fijo":1`: su precio no cambia solo. Si cambia el de alguna de sus partes, actualizalo a mano.
 
 ## Una página por producto
 
@@ -93,8 +96,8 @@ La franja roja de arriba sale de la lista `AVISOS` en `index.html`. Cada aviso d
 
 ## Enlaces directos
 
-`/#box`, `/#mates`, `/#ter`, `/#bom`, `/#can`, `/#vas` y `/#yer` abren cada categoría. `/#p-imp3` lleva a un producto por su `id`.
+`/#com`, `/#box`, `/#mates`, `/#ter`, `/#bom`, `/#can`, `/#vas` y `/#yer` abren cada categoría. `/#p-imp3` lleva a un producto por su `id`.
 
 ## Una página por categoría
 
-`generar.js` arma `/mates/`, `/box/`, `/termos/`, `/bombillas/`, `/canastas/`, `/vasos/` y `/yerberos/`, más el mapa del sitio. Netlify lo ejecuta solo en cada publicación. Para verlas en tu compu: `node generar.js`.
+`generar.js` arma `/mates/`, `/combos/`, `/box/`, `/termos/`, `/bombillas/`, `/canastas/`, `/vasos/` y `/yerberos/`, más el mapa del sitio. Netlify lo ejecuta solo en cada publicación. Para verlas en tu compu: `node generar.js`.

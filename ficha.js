@@ -3,15 +3,15 @@
 // agregale "dl":"Tu texto" en products.js (con \n\n entre párrafos).
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const money = n => '$' + String(n).replace(/\B(?=(\d{3})+$)/g, '.');
-const RUTA = { mates: 'mates', box: 'box', ter: 'termos', bom: 'bombillas', can: 'canastas', vas: 'vasos', yer: 'yerberos' };
-const NOMBRE = { mates: 'Mates', box: 'Box de regalo', ter: 'Termos', bom: 'Bombillas', can: 'Canastas', vas: 'Vasos y ferneteros', yer: 'Yerberos' };
+const RUTA = { mates: 'mates', com: 'combos', box: 'box', ter: 'termos', bom: 'bombillas', can: 'canastas', vas: 'vasos', yer: 'yerberos' };
+const NOMBRE = { mates: 'Mates', com: 'Combos', box: 'Box de regalo', ter: 'Termos', bom: 'Bombillas', can: 'Canastas', vas: 'Vasos y ferneteros', yer: 'Yerberos' };
 const fs = require('fs');
 // Foto chica, si existe y corresponde a la foto actual; si no, la grande
 const mini = f => { const m = f.replace(/img\/([^/]+)\.\w+$/, 'img/m/$1.webp'); return fs.existsSync(m) ? m : f; };
 const lista = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1];
 const may = s => s.charAt(0).toUpperCase() + s.slice(1);
-const todo = p => p.t + ' · ' + p.d;
-const natural = p => p.g.includes('mates') && /calabaza|algarrobo/i.test(todo(p)) && !/laquead|recubiert|brillos|barnizad|térmico|interior (de )?acero/i.test(todo(p));
+const todo = p => [p.t, p.d, ...(p.inc || [])].join(' · ');
+const natural = p => (p.g.includes('mates') || p.g[0] === 'com') && /calabaza|algarrobo/i.test(todo(p)) && !/laquead|recubiert|brillos|barnizad|térmico|interior (de )?acero/i.test(todo(p));
 const esQuencher = p => /quencher/i.test(p.t);
 
 function parrafos(p) {
@@ -30,6 +30,10 @@ function parrafos(p) {
       si(/algarrobo/i, 'El algarrobo es una madera dura y cada pieza tiene su propia veta, así que el tuyo puede variar un poco respecto de la foto.');
     }
     si(/ideal para grabar/i, 'Es una linda base para sumarle un nombre, una frase o tu logo.');
+  } else if (c === 'com') {
+    a.push(p.g.includes('box') ? 'Viene listo para regalar: el mate y la bombilla van adentro de su caja de presentación.' : 'Es el equipo ya armado: lo recibís todo junto y te sale menos que comprando cada cosa por separado.');
+    si(/calabaza/i, 'La calabaza es natural, así que cada mate puede variar un poco respecto de la foto.');
+    si(/algarrobo/i, 'El algarrobo tiene su propia veta, así que el tuyo puede variar un poco respecto de la foto.');
   } else if (c === 'box') {
     a.push('Viene listo para regalar: el mate y la bombilla van adentro de su caja de presentación.');
     if (!/empresarial/i.test(p.t)) a.push('¿Buscás otro diseño o lo querés con un nombre? Escribinos y lo vemos.');
@@ -77,6 +81,7 @@ const COLORES = [[/\bnegr[oa]s?\b/i, 'negro'], [/marrón/i, 'marrón'], [/\bblan
 const MATERIALES = [[/algarrobo/i, 'algarrobo'], [/\bmadera (laqueada|brillosa)/i, 'madera'], [/calabaza/i, 'calabaza'], [/\bPVC\b/, 'PVC'], [/\bgoma\b/i, 'goma'], [/cuerina/i, 'cuerina'], [/\bcuero\b/i, 'cuero'], [/gamuza/i, 'gamuza'], [/\btela\b/i, 'tela'], [/alpaca/i, 'alpaca'], [/acero inox/i, 'acero inoxidable'], [/\bacero\b(?! inox)/i, 'acero'], [/aluminio/i, 'aluminio'], [/bronce/i, 'bronce']];
 function detalles(p) {
   const c = p.g[0], x = todo(p), f = [];
+  if (p.inc) return [['Incluye', p.inc.join(' · ')]];
   if (c === 'box') f.push(['Incluye', 'Mate camionero, bombilla y caja de presentación']);
   if (c === 'mates' && !esQuencher(p)) {
     const t = /imperial/i.test(x) ? 'imperial' : /torpedo/i.test(x) ? 'torpedo' : /camionero/i.test(x) ? 'camionero' : /ranchero/i.test(x) ? 'ranchero' : /pampa/i.test(x) ? 'Pampa' : '';
@@ -104,9 +109,9 @@ function detalles(p) {
 }
 function cuidados(p) {
   const c = p.g[0], x = todo(p), a = [];
-  if (c === 'mates' || c === 'box') {
+  if (c === 'mates' || c === 'box' || c === 'com') {
     if (natural(p)) a.push('Antes del primer uso, curalo: llenalo con yerba húmeda ya usada, dejalo un día, vacialo y repetí una vez más.');
-    a.push(esQuencher(p) ? 'Lavalo a mano con esponja suave.' : 'Cuando termines, vaciá la yerba, enjuagalo sin detergente y dejalo secar bien. No lo dejes en remojo.');
+    a.push(esQuencher(p) ? 'Lavalo a mano con esponja suave.' : 'Cuando termines, vaciá la yerba, ' + (c === 'com' ? 'enjuagá el mate' : 'enjuagalo') + ' sin detergente y dejalo secar bien. No lo dejes en remojo.');
   } else if (c === 'ter') a.push('Enjuagalo antes del primer uso y lavalo a mano, sin lavavajillas.');
   else if (c === 'bom') a.push('Enjuagala bien después de cada uso y cada tanto pasale un cepillito por dentro.');
   else if (c === 'vas') a.push('Lavalo a mano con esponja suave, sin lavavajillas, para cuidar el color' + (/grabad/i.test(x) ? ' y el grabado.' : '.'));

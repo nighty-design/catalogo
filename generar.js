@@ -24,6 +24,7 @@ if (fs.existsSync('img/m/lista.json')) for (const [m, [f, sha]] of Object.entrie
 }
 const PAGS = [
   ['mates', 'mates', 'Mates imperiales, torpedos y camioneros', 'Mates de algarrobo, calabaza, cuero y acero. Los que quieras, con grabado láser.'],
+  ['combos', 'com', 'Combos y sets materos completos', 'Mate, bombilla, canasta, yerbero y termo en un solo pedido, a mejor precio que por separado.'],
   ['box', 'box', 'Box de regalo con mate y bombilla', 'Caja de presentación, mate y bombilla, para regalar en cumpleaños, fiestas o a tu equipo de trabajo.'],
   ['termos', 'ter', 'Termos con diseño y para grabar', 'Termos media manija, bala y System, lisos o con diseños de fútbol y Argentina.'],
   ['bombillas', 'bom', 'Bombillas de acero, bronce y alpaca', 'Bombillas y bombillones de pico curvo, recto o de loro.'],
@@ -59,7 +60,7 @@ for (const [ruta, cat, h1, texto] of PAGS) {
   s = cambiar(s, /<h2 id="catTitle">[^<]*<\/h2>/, `<h1 id="catTitle">${esc(h1)}</h1>`);
   s = cambiar(s, /<p class="sub" id="catSub">[^<]*<\/p>/, `<p class="sub" id="catSub">${esc(texto)}</p>`);
   s = cambiar(s, '<div class="grid" id="grid"></div>', '<div class="grid" id="grid">' + lista.map(p => ficha.tarjeta(p, '../')).join('') + '</div>');
-  s = s.replace(/(src|srcset|href)="(img\/|products\.js|envios\.js|opiniones\.js|(?:mates|box|termos|bombillas|canastas|vasos|yerberos)\/")/g, '$1="../$2');
+  s = s.replace(/(src|srcset|href)="(img\/|products\.js|envios\.js|opiniones\.js|(?:mates|combos|box|termos|bombillas|canastas|vasos|yerberos)\/")/g, '$1="../$2');
   s = cambiar(s, '<img src="../img/logo-chico.webp" width="39"', '<a href="../" aria-label="Ir al inicio"><img src="../img/logo-chico.webp" width="39"');
   s = cambiar(s, 'alt="Logo Mateiko">', 'alt="Logo Mateiko"></a>');
   fs.mkdirSync(ruta, { recursive: true });
